@@ -5,7 +5,7 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 import { getSession } from '#/lib/auth/auth-server';
 
 // Components
-import LoginForm from '@/components/auth/Login-form';
+import LoginForm from '#/components/auth/LoginForm';
 
 export const Route = createFileRoute('/(auth)/login')({
   beforeLoad: async () => {

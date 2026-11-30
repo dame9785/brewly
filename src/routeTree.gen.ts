@@ -14,6 +14,9 @@ import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-p
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authRegisterRouteImport } from './routes/(auth)/register'
 import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-password'
+import { Route as ApiBlobRouteImport } from './routes/api/blob'
+import { Route as AdminCategoriesCategoriesRouteImport } from './routes/admin/categories/categories'
+import { Route as AdminCategoriesCreateRouteImport } from './routes/admin/categories/create'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +44,22 @@ const authResetPasswordRoute = authResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBlobRoute = ApiBlobRouteImport.update({
+  id: '/api/blob',
+  path: '/api/blob',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCategoriesCategoriesRoute =
+  AdminCategoriesCategoriesRouteImport.update({
+    id: '/admin/categories/categories',
+    path: '/admin/categories/categories',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminCategoriesCreateRoute = AdminCategoriesCreateRouteImport.update({
+  id: '/admin/categories/create',
+  path: '/admin/categories/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -53,6 +72,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof authLoginRoute
   '/register': typeof authRegisterRoute
   '/reset-password': typeof authResetPasswordRoute
+  '/api/blob': typeof ApiBlobRoute
+  '/admin/categories/categories': typeof AdminCategoriesCategoriesRoute
+  '/admin/categories/create': typeof AdminCategoriesCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +83,9 @@ export interface FileRoutesByTo {
   '/login': typeof authLoginRoute
   '/register': typeof authRegisterRoute
   '/reset-password': typeof authResetPasswordRoute
+  '/api/blob': typeof ApiBlobRoute
+  '/admin/categories/categories': typeof AdminCategoriesCategoriesRoute
+  '/admin/categories/create': typeof AdminCategoriesCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -70,6 +95,9 @@ export interface FileRoutesById {
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/register': typeof authRegisterRoute
   '/(auth)/reset-password': typeof authResetPasswordRoute
+  '/api/blob': typeof ApiBlobRoute
+  '/admin/categories/categories': typeof AdminCategoriesCategoriesRoute
+  '/admin/categories/create': typeof AdminCategoriesCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +108,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/reset-password'
+    | '/api/blob'
+    | '/admin/categories/categories'
+    | '/admin/categories/create'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +119,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/reset-password'
+    | '/api/blob'
+    | '/admin/categories/categories'
+    | '/admin/categories/create'
     | '/api/auth/$'
   id:
     | '__root__'
@@ -96,6 +130,9 @@ export interface FileRouteTypes {
     | '/(auth)/login'
     | '/(auth)/register'
     | '/(auth)/reset-password'
+    | '/api/blob'
+    | '/admin/categories/categories'
+    | '/admin/categories/create'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +142,9 @@ export interface RootRouteChildren {
   authLoginRoute: typeof authLoginRoute
   authRegisterRoute: typeof authRegisterRoute
   authResetPasswordRoute: typeof authResetPasswordRoute
+  ApiBlobRoute: typeof ApiBlobRoute
+  AdminCategoriesCategoriesRoute: typeof AdminCategoriesCategoriesRoute
+  AdminCategoriesCreateRoute: typeof AdminCategoriesCreateRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -145,6 +185,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/blob': {
+      id: '/api/blob'
+      path: '/api/blob'
+      fullPath: '/api/blob'
+      preLoaderRoute: typeof ApiBlobRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/categories/categories': {
+      id: '/admin/categories/categories'
+      path: '/admin/categories/categories'
+      fullPath: '/admin/categories/categories'
+      preLoaderRoute: typeof AdminCategoriesCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/categories/create': {
+      id: '/admin/categories/create'
+      path: '/admin/categories/create'
+      fullPath: '/admin/categories/create'
+      preLoaderRoute: typeof AdminCategoriesCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -161,6 +222,9 @@ const rootRouteChildren: RootRouteChildren = {
   authLoginRoute: authLoginRoute,
   authRegisterRoute: authRegisterRoute,
   authResetPasswordRoute: authResetPasswordRoute,
+  ApiBlobRoute: ApiBlobRoute,
+  AdminCategoriesCategoriesRoute: AdminCategoriesCategoriesRoute,
+  AdminCategoriesCreateRoute: AdminCategoriesCreateRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

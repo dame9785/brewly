@@ -1,0 +1,65 @@
+import { createServerFn } from '@tanstack/react-start';
+import { getRequestHeaders } from '@tanstack/react-start/server';
+
+import { del } from '@vercel/blob';
+import { z } from 'zod';
+
+import { auth } from '@/lib/auth/auth';
+
+import { categorySchema } from '@/validations/category/category-schema';
+import { createCategoryService } from '@/server/categories/category.service';
+
+// Create a category (ADMIN only).
+export const createCategoryFn = createServerFn({ method: 'POST' })
+  .validator(categorySchema)
+  .handler(async ({ data }) => {
+    // Get the current authenticated session.
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+
+    // Ensure the user is authenticated and has ADMIN role.
+    if (!session || session.user.role !== 'ADMIN') {
+      throw new Error('Unauthorized: Admin access required.');
+    }
+
+    // Create the category through the service layer.
+    return await createCategoryService({
+      name: data.name,
+      slug: data.slug,
+      description: data.description || null,
+      imageUrl: data.imageUrl || null,
+      isActive: data.isActive,
+    });
+  });
+
+// Delete a category image from Vercel Blob (ADMIN only).
+export const deleteCategoryImageFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.object({
+      url: z.string().url(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+
+    if (!session || session.user.role !== 'ADMIN') {
+      throw new Error('Unauthorized: Admin access required.');
+    }
+
+    const imageUrl = new URL(data.url);
+
+    // Only allow deleting images from the category folder in Vercel Blob.
+    if (
+      !imageUrl.hostname.endsWith('.public.blob.vercel-storage.com') ||
+      !imageUrl.pathname.startsWith('/categories/')
+    ) {
+      throw new Error('Invalid category image URL.');
+    }
+
+    await del(data.url);
+
+    return { success: true };
+  });

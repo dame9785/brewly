@@ -8,7 +8,7 @@ import { authClient } from '#/lib/auth/auth-client';
 // Lucide-React Icons
 import { UserRound, Mail, Lock } from 'lucide-react';
 
-// TOAST Popup
+// Toast sooner Popup
 import { toast } from 'sonner';
 
 // Components

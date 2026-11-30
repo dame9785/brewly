@@ -7,7 +7,23 @@ import { z } from 'zod';
 import { auth } from '@/lib/auth/auth';
 
 import { categorySchema } from '@/validations/category/category-schema';
-import { createCategoryService } from '@/server/categories/category.service';
+import { createCategoryService, getCategoriesService } from '@/server/categories/category.service';
+
+// Get all categories (ADMIN only).
+export const getCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
+  // Get the current authenticated session.
+  const session = await auth.api.getSession({
+    headers: getRequestHeaders(),
+  });
+
+  // Ensure the user is authenticated and has ADMIN role.
+  if (!session || session.user.role !== 'ADMIN') {
+    throw new Error('Unauthorized: Admin access required.');
+  }
+
+  // Get all categories through the service layer.
+  return await getCategoriesService();
+});
 
 // Create a category (ADMIN only).
 export const createCategoryFn = createServerFn({ method: 'POST' })

@@ -7,7 +7,11 @@ import { z } from 'zod';
 import { auth } from '@/lib/auth/auth';
 
 import { categorySchema } from '@/validations/category/category-schema';
-import { createCategoryService, getCategoriesService } from '@/server/categories/category.service';
+import {
+  createCategoryService,
+  getCategoriesService,
+  deleteCategoryService,
+} from '@/server/categories/category.service';
 
 // Get all categories (ADMIN only).
 export const getCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
@@ -76,6 +80,33 @@ export const deleteCategoryImageFn = createServerFn({ method: 'POST' })
     }
 
     await del(data.url);
+
+    return { success: true };
+  });
+
+// Delete a category (ADMIN only).
+export const deleteCategoryFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.object({
+      id: z.number().int().positive(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+
+    if (!session || session.user.role !== 'ADMIN') {
+      throw new Error('Unauthorized: Admin access required.');
+    }
+
+    // Delete category through the service layer.
+    const category = await deleteCategoryService(data.id);
+
+    // Delete category image from Vercel Blob if one exists.
+    if (category.imageUrl) {
+      await del(category.imageUrl);
+    }
 
     return { success: true };
   });

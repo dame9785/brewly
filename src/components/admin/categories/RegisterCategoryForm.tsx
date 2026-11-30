@@ -59,7 +59,7 @@ function RegisterCategoryForm() {
         setSelectedFileName('');
 
         // Redirect To categories page
-        await navigate({ to: '/admin/categories/categories' });
+        await navigate({ to: '/admin/categories' });
       } catch (error) {
         toast.error('Failed to create category', {
           description: error instanceof Error ? error.message : 'Something went wrong. Please try again.',

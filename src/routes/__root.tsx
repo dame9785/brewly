@@ -1,6 +1,7 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
+import { TanStackQueryProvider } from '@/integrations/tanstack-query/root-provider';
 
 // TOAST POP UP ALERT
 import { Toaster } from 'sonner';
@@ -40,8 +41,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <Navbar />
-        {children}
+        <TanStackQueryProvider>
+          <Navbar />
+          {children}
+        </TanStackQueryProvider>
 
         <Toaster
           position="top-right"
@@ -56,6 +59,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             },
           }}
         />
+
         <TanStackDevtools
           config={{
             position: 'bottom-right',
@@ -67,6 +71,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             },
           ]}
         />
+
         <Scripts />
       </body>
     </html>

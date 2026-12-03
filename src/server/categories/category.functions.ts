@@ -11,6 +11,7 @@ import {
   createCategoryService,
   getCategoriesService,
   deleteCategoryService,
+  getFeaturedCategoriesService,
 } from '@/server/categories/category.service';
 
 // Get all categories (ADMIN only).
@@ -110,3 +111,8 @@ export const deleteCategoryFn = createServerFn({ method: 'POST' })
 
     return { success: true };
   });
+
+// Get the first 3 active categories (PUBLIC).
+export const getFeaturedCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
+  return await getFeaturedCategoriesService();
+});

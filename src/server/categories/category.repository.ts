@@ -34,3 +34,21 @@ export async function deleteCategory(id: number) {
     where: { id },
   });
 }
+
+// Get the first 3 active categories
+export async function getFeaturedCategories() {
+  return await prisma.category.findMany({
+    where: {
+      isActive: true,
+    },
+    orderBy: {
+      createdAt: 'asc',
+    },
+    select: {
+      name: true,
+      description: true,
+      imageUrl: true,
+    },
+    take: 3,
+  });
+}

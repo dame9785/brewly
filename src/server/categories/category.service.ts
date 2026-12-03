@@ -3,9 +3,11 @@ import {
   getCategories,
   getCategoryById,
   deleteCategory,
+  getFeaturedCategories,
 } from '@/server/categories/category.repository';
 
 import type { Prisma } from '@/generated/prisma/client';
+import type { FeaturedCategory } from '@/types/categories';
 
 // Create a category using the repository layer. (ADMIN only).
 export async function createCategoryService(data: Prisma.CategoryCreateInput) {
@@ -35,4 +37,9 @@ export async function deleteCategoryService(id: number) {
 
   // Delete category from database.
   return await deleteCategory(id);
+}
+
+// Get the first 3 active categories for the homepage.
+export async function getFeaturedCategoriesService(): Promise<FeaturedCategory[]> {
+  return await getFeaturedCategories();
 }

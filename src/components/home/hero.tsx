@@ -39,7 +39,7 @@ function Hero() {
               <Button text="Shop Now ↓" size="l" variant="primary" />
             </a>
 
-            <Button text="Explore Categories" size="l" variant="primary" />
+            <Button text="Explore Categories" size="l" variant="secondary" />
           </div>
         </div>
       </div>

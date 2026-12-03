@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router';
+
 import { useProducts } from '@/hooks/products/useProducts';
 
 // ==========================================
@@ -41,25 +43,28 @@ export default function Products() {
         ) : (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {products.map((product) => (
-              <article key={product.id} className="border-border bg-surface overflow-hidden rounded-xl border">
-                {product.imageUrl ? (
-                  <img src={product.imageUrl} alt={product.name} className="aspect-square w-full object-cover" />
-                ) : (
-                  <img
-                    src={product.imageUrl || '/images/product-placeholder.png'}
-                    alt={product.imageUrl ? product.name : 'Brewly product image coming soon'}
-                    className="aspect-square w-full object-cover"
-                  />
-                )}
+              <Link
+                key={product.id}
+                to="/products/$slug"
+                params={{ slug: product.slug }}
+                className="group border-border bg-surface focus-visible:ring-primary overflow-hidden rounded-xl border transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:ring-2 focus-visible:outline-none"
+              >
+                {/* PRODUCT IMAGE */}
+                <img
+                  src={product.imageUrl || '/images/product-placeholder.png'}
+                  alt={product.name}
+                  className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
 
+                {/* PRODUCT INFORMATION */}
                 <div className="space-y-2 p-4">
-                  <p className="text-muted-foreground text-l">{product.category.name}</p>
+                  <p className="text-muted-foreground text-sm">{product.category.name}</p>
 
-                  <h3 className="text-foreground font-semibold">{product.name}</h3>
+                  <h3 className="text-foreground group-hover:text-primary font-semibold">{product.name}</h3>
 
                   <p className="text-foreground font-bold">{Number(product.price).toFixed(2)} kr</p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         )}

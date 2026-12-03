@@ -1,36 +1,63 @@
 import type { ButtonHTMLAttributes } from 'react';
 
+// ==========================================
+// PUBLIC – BUTTON COMPONENT
+// ==========================================
+
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   text: string;
   size?: 's' | 'm' | 'l';
   variant?: 'primary' | 'secondary' | 'outline';
 };
 
-{
-  /* Button SIZE */
-}
+// ==========================================
+// BUTTON SIZES
+// ==========================================
+
 const sizes = {
-  s: 'px-3 py-2 text-sm',
-  m: 'px-4 py-3 text-base',
-  l: 'px-5 py-3 text-base sm:px-6 sm:py-4 sm:text-lg',
+  s: 'px-4 py-2.5 text-sm',
+  m: 'px-6 py-3 text-sm sm:text-base',
+  l: 'px-7 py-3.5 text-base sm:px-8 sm:py-4 sm:text-lg',
 };
 
-{
-  /* Button Styling */
-}
+// ==========================================
+// BUTTON STYLES
+// ==========================================
+
 const baseStyles =
-  'inline-flex w-full items-center justify-center rounded-md font-medium transition-all duration-200 sm:w-auto cursor-pointer whitespace-normal text-center disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex w-full items-center justify-center rounded-xl font-semibold tracking-wide whitespace-normal text-center cursor-pointer transition-all duration-300 ease-out sm:w-auto disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]';
 
 const variants = {
   primary:
-    'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0',
-  secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-  outline: 'border border-border bg-transparent text-foreground hover:bg-muted',
+    'bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 hover:brightness-110',
+
+  secondary:
+    'bg-secondary text-secondary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-secondary/80 hover:shadow-md',
+
+  outline:
+    'border border-primary/40 bg-transparent text-foreground hover:-translate-y-0.5 hover:border-primary hover:bg-primary/5 hover:shadow-sm',
 };
 
-function Button({ text, size = 'm', variant = 'primary', type = 'button', disabled = false, ...props }: Props) {
+// ==========================================
+// COMPONENT
+// ==========================================
+
+function Button({
+  text,
+  size = 'm',
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  className = '',
+  ...props
+}: Props) {
   return (
-    <button type={type} disabled={disabled} className={`${baseStyles} ${variants[variant]} ${sizes[size]}`} {...props}>
+    <button
+      type={type}
+      disabled={disabled}
+      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    >
       {text}
     </button>
   );

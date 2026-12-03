@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import type { ProductCatalog } from '@/types/products';
+import type { ProductCatalog, ProductDetails } from '@/types/products';
 
 // ==========================================
 // PUBLIC – PRODUCT CATALOG
@@ -28,4 +28,31 @@ export async function getActiveProducts(): Promise<ProductCatalog> {
     ...product,
     price: product.price.toString(),
   }));
+}
+
+// Get one active product by slug, including its category.
+export async function getActiveProductBySlug(slug: string): Promise<ProductDetails> {
+  const product = await prisma.product.findFirst({
+    where: {
+      slug,
+      isActive: true,
+    },
+    include: {
+      category: {
+        select: {
+          name: true,
+          slug: true,
+        },
+      },
+    },
+  });
+
+  if (!product) {
+    return null;
+  }
+
+  return {
+    ...product,
+    price: product.price.toString(),
+  };
 }

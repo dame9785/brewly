@@ -1,3 +1,7 @@
+// ==========================================
+// PUBLIC – PRODUCT TYPES
+// ==========================================
+
 // Product category information.
 export type ProductCategory = {
   name: string;
@@ -22,3 +26,6 @@ export type Product = {
 
 // Product catalog response.
 export type ProductCatalog = Product[];
+
+// Single product response.
+export type ProductDetails = Product | null;

@@ -17,7 +17,7 @@ import { resetPasswordSchema } from '@/validations/auth-schemas/reset-password-s
 // Components
 import FormField from '@/components/ui/Form-field';
 import Input from '@/components/ui/Input';
-import FormTitle from '@/components/ui/Form-title';
+import FormTitle from '#/components/ui/Form-title';
 import Button from '@/components/ui/Button';
 
 function ResetPasswordForm() {

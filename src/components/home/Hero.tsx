@@ -4,7 +4,7 @@ function Hero() {
   return (
     <section className="bg-background relative flex min-h-130 items-center overflow-hidden sm:min-h-150">
       {/* Background image */}
-      <div className="absolute inset-0 z-0 bg-[url('/images/brewly-hero.png')] bg-cover bg-[position:65%_center] sm:bg-center" />
+      <div className="bg-position-[65%_center]sm:bg-center absolute inset-0 z-0 bg-[url('/images/brewly-hero.png')] bg-cover" />
 
       {/* Content container */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-12 sm:px-10 sm:py-16 lg:px-16">

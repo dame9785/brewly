@@ -53,7 +53,7 @@ export default function Products() {
                 )}
 
                 <div className="space-y-2 p-4">
-                  <p className="text-muted-foreground text-xs">{product.category.name}</p>
+                  <p className="text-muted-foreground text-l">{product.category.name}</p>
 
                   <h3 className="text-foreground font-semibold">{product.name}</h3>
 

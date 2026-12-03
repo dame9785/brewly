@@ -34,7 +34,7 @@ function Navbar() {
           {/* Brand */}
           <Link to="/" className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5efe5] p-2">
-              <img src="/brewly-icon.png" alt="Brewly" className="h-full w-full object-contain" />
+              <img src="/images/brewly-icon.png" alt="Brewly" className="h-full w-full object-contain" />
             </div>
 
             <span className="text-2xl font-bold tracking-tight">

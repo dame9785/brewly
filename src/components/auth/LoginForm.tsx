@@ -63,7 +63,7 @@ function LoginForm() {
       }}
     >
       <div className="mb-5 flex justify-center">
-        <img src="/brewly-icon.png" alt="Brewly logo" className="h-25 w-25 object-contain" />
+        <img src="/images/brewly-icon.png" alt="Brewly logo" className="h-25 w-25 object-contain" />
       </div>
       <FormTitle title="Welcome back!" description="Sign in to your Brewly account and enjoy your favorite coffee." />
 

@@ -53,7 +53,7 @@ body {
   min-height: 100vh;
   background:
     linear-gradient(rgb(33 26 22 / 45%), rgb(33 26 22 / 45%)),
-    url('/public/brewly-coffee-hero.png') center / cover fixed no-repeat;
+    url('/public/images/brewly-coffee-hero.png') center / cover fixed no-repeat;
   color: var(--foreground);
   font-family: var(--font-family-sans);
 }

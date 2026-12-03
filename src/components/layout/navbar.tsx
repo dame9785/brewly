@@ -50,7 +50,15 @@ function Navbar() {
                   <span className="text-background/80 hidden text-sm font-medium sm:block">
                     Welcome, {session.user.name}
                   </span>
-
+                  +{/* Admin navigation */}
+                  {session.user.role === 'ADMIN' && (
+                    <Link
+                      to="/admin/categories"
+                      className="text-background text-sm font-medium transition-colors hover:text-[#b87545]"
+                    >
+                      Categories
+                    </Link>
+                  )}
                   <Button text="Logout" type="button" variant="secondary" size="s" onClick={handleLogout} />
                 </>
               ) : (

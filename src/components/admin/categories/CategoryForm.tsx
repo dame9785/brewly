@@ -10,7 +10,9 @@ import { upload } from '@vercel/blob/client';
 import { toast } from 'sonner';
 
 // Server functions
-import { createCategoryFn, deleteCategoryImageFn } from '@/server/categories/category.functions';
+import { createCategoryFn, updateCategoryFn, deleteCategoryImageFn } from '@/server/categories/category.functions';
+
+import type { Category } from '@/generated/prisma/client';
 
 // ZOD Validations schemas
 import { categorySchema } from '@/validations/category/category-schema';
@@ -25,19 +27,25 @@ import Button from '@/components/ui/Button';
 import Textarea from '#/components/ui/Textarea';
 import FormTitle from '#/components/ui/Form-title';
 
-function RegisterCategoryForm() {
+type Props = {
+  mode: 'create' | 'edit';
+  initialData?: Pick<Category, 'id' | 'name' | 'slug' | 'description' | 'imageUrl' | 'isActive'>;
+};
+
+function CategoryForm({ mode, initialData }: Props) {
   const navigate = useNavigate();
 
   const [isUploading, setIsUploading] = useState(false);
   const [selectedFileName, setSelectedFileName] = useState('');
+  const [uploadedImageUrls, setUploadedImageUrls] = useState<string[]>([]);
 
   const form = useForm({
     defaultValues: {
-      name: '',
-      slug: '',
-      description: '',
-      imageUrl: '',
-      isActive: true,
+      name: initialData?.name ?? '',
+      slug: initialData?.slug ?? '',
+      description: initialData?.description ?? '',
+      imageUrl: initialData?.imageUrl ?? '',
+      isActive: initialData?.isActive ?? true,
     },
 
     validators: {
@@ -46,22 +54,55 @@ function RegisterCategoryForm() {
 
     onSubmit: async ({ value }) => {
       try {
-        await createCategoryFn({
-          data: value,
-        });
+        if (mode === 'create') {
+          // Create category.
+          await createCategoryFn({
+            data: value,
+          });
 
-        toast.success('Category created successfully!', {
-          description: `${value.name} has been added to Brewly.`,
-        });
+          toast.success('Category created successfully!', {
+            description: `${value.name} has been added to Brewly.`,
+          });
 
-        // Reset the form after successful creation.
-        form.reset();
-        setSelectedFileName('');
+          form.reset();
+          setSelectedFileName('');
+        } else {
+          // Ensure category exists before updating.
+          if (!initialData) {
+            throw new Error('Category data is missing.');
+          }
 
-        // Redirect To categories page
+          // Update category.
+          await updateCategoryFn({
+            data: {
+              id: initialData.id,
+              ...value,
+            },
+          });
+
+          // Delete the previous image after successful update.
+          if (initialData.imageUrl && initialData.imageUrl !== value.imageUrl) {
+            try {
+              await deleteCategoryImageFn({
+                data: { url: initialData.imageUrl },
+              });
+            } catch {
+              toast.warning('Category updated, but the previous image could not be deleted.');
+            }
+          }
+
+          toast.success('Category updated successfully!', {
+            description: `${value.name} has been updated.`,
+          });
+        }
+
+        // Clean up newly uploaded images that are no longer used.
+        await cleanupUnusedImages(value.imageUrl);
+
+        // Redirect to categories page.
         await navigate({ to: '/admin/categories' });
       } catch (error) {
-        toast.error('Failed to create category', {
+        toast.error(mode === 'create' ? 'Failed to create category' : 'Failed to update category', {
           description: error instanceof Error ? error.message : 'Something went wrong. Please try again.',
         });
       }
@@ -69,11 +110,10 @@ function RegisterCategoryForm() {
   });
 
   // Upload category image to Vercel Blob.
+  // Upload a category image to Vercel Blob.
   const handleImageUpload = async (file: File) => {
-    const previousImageUrl = form.getFieldValue('imageUrl');
-
     try {
-      // Validate file size and type before uploading.
+      // Validate file type and size.
       const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
       if (!allowedTypes.includes(file.type)) {
@@ -90,8 +130,12 @@ function RegisterCategoryForm() {
         return;
       }
 
+      // Keep track of the currently selected image.
+      const previousImageUrl = form.getFieldValue('imageUrl');
+
       setIsUploading(true);
 
+      // Upload the new image.
       const blob = await upload(`categories/${file.name}`, file, {
         access: 'public',
         handleUploadUrl: '/api/blob',
@@ -101,14 +145,19 @@ function RegisterCategoryForm() {
       form.setFieldValue('imageUrl', blob.url);
       setSelectedFileName(file.name);
 
-      // Delete previous image only after successful upload.
-      if (previousImageUrl && previousImageUrl !== blob.url) {
+      // Track the newly uploaded image.
+      setUploadedImageUrls((previous) => [...previous, blob.url]);
+
+      // Delete the previous image only if it was uploaded during this editing session.
+      if (previousImageUrl && previousImageUrl !== initialData?.imageUrl) {
         try {
           await deleteCategoryImageFn({
             data: { url: previousImageUrl },
           });
+
+          setUploadedImageUrls((previous) => previous.filter((url) => url !== previousImageUrl));
         } catch {
-          toast.warning('New image uploaded, but the previous image could not be deleted.');
+          toast.warning('New image uploaded, but the previous temporary image could not be deleted.');
         }
       }
 
@@ -122,30 +171,29 @@ function RegisterCategoryForm() {
     }
   };
 
-  // Remove category image from Vercel Blob.
-  const handleRemoveImage = async () => {
-    const imageUrl = form.getFieldValue('imageUrl');
+  // Delete uploaded images that are no longer used.
+  const cleanupUnusedImages = async (currentImageUrl: string) => {
+    const unusedImages = uploadedImageUrls.filter((url) => url !== currentImageUrl);
 
-    if (!imageUrl) return;
-
-    try {
-      setIsUploading(true);
-
-      await deleteCategoryImageFn({
-        data: { url: imageUrl },
-      });
-
-      form.setFieldValue('imageUrl', '');
-      setSelectedFileName('');
-
-      toast.success('Image removed successfully!');
-    } catch (error) {
-      toast.error('Failed to remove image', {
-        description: error instanceof Error ? error.message : 'Please try again.',
-      });
-    } finally {
-      setIsUploading(false);
+    for (const url of unusedImages) {
+      try {
+        await deleteCategoryImageFn({
+          data: { url },
+        });
+      } catch {
+        console.error('Failed to delete unused category image:', url);
+      }
     }
+
+    setUploadedImageUrls((previous) => previous.filter((url) => !unusedImages.includes(url)));
+  };
+
+  // Remove category image from Vercel Blob.
+  const handleRemoveImage = () => {
+    form.setFieldValue('imageUrl', '');
+    setSelectedFileName('');
+
+    toast.success('Image removed from category.');
   };
 
   return (
@@ -157,7 +205,12 @@ function RegisterCategoryForm() {
         form.handleSubmit();
       }}
     >
-      <FormTitle title="Create category" description="Add a new category to your Brewly webshop." />
+      <FormTitle
+        title={mode === 'create' ? 'Create category' : 'Edit category'}
+        description={
+          mode === 'create' ? 'Add a new category to your Brewly webshop.' : 'Update the information for this category.'
+        }
+      />
 
       {/* Category name */}
       <form.Field name="name">
@@ -315,7 +368,17 @@ function RegisterCategoryForm() {
         >
           {({ canSubmit, isSubmitting }) => (
             <Button
-              text={isUploading ? 'Uploading image...' : isSubmitting ? 'Creating category...' : 'Create category'}
+              text={
+                isUploading
+                  ? 'Uploading image...'
+                  : isSubmitting
+                    ? mode === 'create'
+                      ? 'Creating category...'
+                      : 'Updating category...'
+                    : mode === 'create'
+                      ? 'Create category'
+                      : 'Update category'
+              }
               type="submit"
               variant="primary"
               size="s"
@@ -328,4 +391,4 @@ function RegisterCategoryForm() {
   );
 }
 
-export default RegisterCategoryForm;
+export default CategoryForm;

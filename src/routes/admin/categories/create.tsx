@@ -2,7 +2,7 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 
 import { getSession } from '@/lib/auth/auth-server';
 
-import RegisterCategoryForm from '#/components/admin/categories/RegisterCategoryForm';
+import CategoryForm from '#/components/admin/categories/CategoryForm';
 
 export const Route = createFileRoute('/admin/categories/create')({
   beforeLoad: async () => {
@@ -23,7 +23,7 @@ export const Route = createFileRoute('/admin/categories/create')({
 function CreateCategoryPage() {
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-8">
-      <RegisterCategoryForm />
+      <CategoryForm mode="create" />
     </main>
   );
 }

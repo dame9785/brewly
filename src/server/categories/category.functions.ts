@@ -12,6 +12,8 @@ import {
   getCategoriesService,
   deleteCategoryService,
   getFeaturedCategoriesService,
+  updateCategoryService,
+  getCategoryByIdService,
 } from '@/server/categories/category.service';
 
 // Get all categories (ADMIN only).
@@ -116,3 +118,50 @@ export const deleteCategoryFn = createServerFn({ method: 'POST' })
 export const getFeaturedCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
   return await getFeaturedCategoriesService();
 });
+
+// Update a category (ADMIN only).
+export const updateCategoryFn = createServerFn({ method: 'POST' })
+  .validator(
+    categorySchema.extend({
+      id: z.number().int().positive(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    // Get the current authenticated session.
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+
+    // Ensure the user is authenticated and has ADMIN role.
+    if (!session || session.user.role !== 'ADMIN') {
+      throw new Error('Unauthorized: Admin access required.');
+    }
+
+    // Update category through the service layer.
+    return await updateCategoryService(data.id, {
+      name: data.name,
+      slug: data.slug,
+      description: data.description || null,
+      imageUrl: data.imageUrl || null,
+      isActive: data.isActive,
+    });
+  });
+
+// Get a category by ID (ADMIN only).
+export const getCategoryByIdFn = createServerFn({ method: 'GET' })
+  .validator(
+    z.object({
+      id: z.number().int().positive(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({
+      headers: getRequestHeaders(),
+    });
+
+    if (!session || session.user.role !== 'ADMIN') {
+      throw new Error('Unauthorized: Admin access required.');
+    }
+
+    return await getCategoryByIdService(data.id);
+  });

@@ -2,14 +2,18 @@ import type { Prisma } from '@/generated/prisma/client';
 
 import { prisma } from '@/lib/prisma';
 
-// Create a new category in the database. (ADMIN only).
+// ==========================================
+// ADMIN – CATEGORY MANAGEMENT
+// ==========================================
+
+// Create a new category.
 export async function createCategory(data: Prisma.CategoryCreateInput) {
   return await prisma.category.create({
     data,
   });
 }
 
-// Get all categories (ADMIN only).
+// Get all categories.
 export async function getCategories() {
   return await prisma.category.findMany();
 }
@@ -28,6 +32,14 @@ export async function getCategoryById(id: number) {
   });
 }
 
+// Update an existing category.
+export async function updateCategory(id: number, data: Prisma.CategoryUpdateInput) {
+  return await prisma.category.update({
+    where: { id },
+    data,
+  });
+}
+
 // Delete a category by ID.
 export async function deleteCategory(id: number) {
   return await prisma.category.delete({
@@ -35,7 +47,11 @@ export async function deleteCategory(id: number) {
   });
 }
 
-// Get the first 3 active categories
+// ==========================================
+// PUBLIC – CATEGORY DISPLAY
+// ==========================================
+
+// Get the first 3 active categories for the homepage.
 export async function getFeaturedCategories() {
   return await prisma.category.findMany({
     where: {

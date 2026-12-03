@@ -3,10 +3,10 @@ import type { Category } from '@/generated/prisma/client';
 
 // React & Routing
 import { useState } from 'react';
-import { useRouter } from '@tanstack/react-router';
+import { useRouter, Link } from '@tanstack/react-router';
 
 // Lucide-icons
-import { Trash2 } from 'lucide-react';
+import { Trash2, Pencil } from 'lucide-react';
 
 // Toast sooner
 import { toast } from 'sonner';
@@ -101,17 +101,29 @@ function CategoryTable({ categories }: CategoryTableProps) {
                   <td className="text-foreground/70 px-5 py-3">
                     {new Date(category.createdAt).toLocaleDateString('en-GB')}
                   </td>
-                  <td className="px-5 py-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCategory(category.id, category.name)}
-                      disabled={isDeleting === category.id}
-                      className="text-error hover:bg-error/10 inline-flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-                      aria-label={`Delete ${category.name}`}
-                    >
-                      <Trash2 size={17} />
-                      <span className="text-sm">{isDeleting === category.id ? 'Deleting...' : 'Delete'}</span>
-                    </button>
+                  <td className="px-5 py-3">
+                    <div className="flex items-center justify-end gap-3 whitespace-nowrap">
+                      {/* Edit */}
+                      <Link
+                        to="/admin/categories/$categoryId/edit"
+                        params={{ categoryId: String(category.id) }}
+                        className="text-primary hover:bg-primary/10 inline-flex items-center gap-2 rounded-md p-2 transition-colors"
+                      >
+                        <Pencil size={17} />
+                        <span>Edit</span>
+                      </Link>
+
+                      {/* Delete */}
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCategory(category.id, category.name)}
+                        disabled={isDeleting === category.id}
+                        className="text-error hover:bg-error/10 inline-flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Trash2 size={17} />
+                        <span>{isDeleting === category.id ? 'Deleting...' : 'Delete'}</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))

@@ -45,9 +45,11 @@ export default function Products() {
                 {product.imageUrl ? (
                   <img src={product.imageUrl} alt={product.name} className="aspect-square w-full object-cover" />
                 ) : (
-                  <div className="bg-surface-muted flex aspect-square items-center justify-center">
-                    <span className="text-muted-foreground text-sm">No image</span>
-                  </div>
+                  <img
+                    src={product.imageUrl || '/images/product-placeholder.png'}
+                    alt={product.imageUrl ? product.name : 'Brewly product image coming soon'}
+                    className="aspect-square w-full object-cover"
+                  />
                 )}
 
                 <div className="space-y-2 p-4">

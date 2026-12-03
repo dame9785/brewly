@@ -24,6 +24,7 @@ function Home() {
       {/* Categories Section */}
       <Categories categories={categories ?? []} isPending={isPending} isError={isError} />
 
+      {/* Products */}
       <Products />
     </div>
   );

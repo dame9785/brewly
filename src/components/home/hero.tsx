@@ -34,12 +34,12 @@ function Hero() {
 
           {/* Buttons */}
 
-          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href="#products">
-              <Button text="Shop Now ↓" size="l" variant="primary" />
+          <div className="mt-7 flex w-full max-w-sm flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
+            <a href="#products" className="w-full sm:w-auto">
+              <Button text="Shop Now ↓" size="l" variant="primary" className="w-full" />
             </a>
 
-            <Button text="Explore Categories" size="l" variant="secondary" />
+            <Button text="Explore Categories" size="l" variant="secondary" className="w-full sm:w-auto" />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import Button from '@/components/ui/Button';
-import Container from '@/components/ui/Container';
+import Container from '#/components/layout/Container';
 
 import ProductGallery from '@/components/products/ProductGallery';
 import ProductPrice from '@/components/products/ProductPrice';

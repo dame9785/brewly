@@ -15,18 +15,16 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 // ==========================================
 
 const sizes = {
-  s: 'px-4 py-2.5 text-sm',
-  m: 'px-6 py-3 text-sm sm:text-base',
-  l: 'px-7 py-3.5 text-base sm:px-8 sm:py-4 sm:text-lg',
+  s: 'px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm',
+  m: 'px-4 py-2.5 text-sm sm:px-6 sm:py-3 sm:text-base',
+  l: 'px-5 py-3 text-sm sm:px-7 sm:py-3.5 sm:text-base lg:px-8 lg:py-4 lg:text-lg',
 };
 
 // ==========================================
 // BUTTON STYLES
 // ==========================================
-
 const baseStyles =
-  'inline-flex w-full items-center justify-center rounded-xl font-semibold tracking-wide whitespace-normal text-center cursor-pointer transition-all duration-300 ease-out sm:w-auto disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]';
-
+  'inline-flex w-auto items-center justify-center rounded-xl font-semibold tracking-wide text-center cursor-pointer transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]';
 const variants = {
   primary:
     'bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 hover:brightness-110',

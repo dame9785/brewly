@@ -76,7 +76,7 @@ function CartPage() {
                         type="button"
                         onClick={() => removeItem(item.productId)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-muted-foreground rounded-lg p-2 transition-colors hover:bg-red-50 hover:text-red-500"
+                        className="text-muted-foreground cursor-pointer rounded-lg p-2 transition-colors hover:bg-red-50 hover:text-red-500"
                       >
                         <Trash2 size={19} />
                       </button>

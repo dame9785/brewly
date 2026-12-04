@@ -21,11 +21,11 @@ import { categorySchema } from '@/validations/category/category-schema';
 import { Tag, Link, Image, FileText, Trash2 } from 'lucide-react';
 
 // Components
-import FormField from '@/components/ui/Form-field';
+import FormField from '#/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import Textarea from '#/components/ui/Textarea';
-import FormTitle from '#/components/ui/Form-title';
+import FormTitle from '@/components/ui/Form-Title';
 
 type Props = {
   mode: 'create' | 'edit';

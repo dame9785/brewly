@@ -15,9 +15,9 @@ import { Mail, Lock } from 'lucide-react';
 import { loginSchema } from '@/validations/auth-schemas/login-schema';
 
 // Components
-import FormField from '@/components/ui/Form-field';
+import FormField from '#/components/ui/Form-Field';
 import Input from '#/components/ui/Input';
-import FormTitle from '#/components/ui/Form-title';
+import FormTitle from '#/components/ui/Form-Title';
 import Button from '@/components/ui/Button';
 
 function LoginForm() {

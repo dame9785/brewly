@@ -2,6 +2,9 @@ import { Link } from '@tanstack/react-router';
 
 import { useProducts } from '@/hooks/products/useProducts';
 
+// Skelleton
+import ProductSkeleton from '@/components/products/ProductSkeleton';
+
 // ==========================================
 // PUBLIC – PRODUCT DISPLAY
 // ==========================================
@@ -23,7 +26,7 @@ export default function Products() {
         </div>
 
         {isPending ? (
-          <p className="text-muted-foreground py-12 text-center">Loading products...</p>
+          <ProductSkeleton />
         ) : isError ? (
           <div className="border-border bg-surface rounded-2xl border p-10 text-center">
             <p className="text-foreground">Could not load products. Please try again later.</p>

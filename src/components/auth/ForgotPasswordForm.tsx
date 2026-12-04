@@ -15,9 +15,9 @@ import { forgotPasswordSchema } from '#/validations/auth-schemas/forgot-password
 import { Mail } from 'lucide-react';
 
 // Components
-import FormField from '#/components/ui/Form-Field';
-import Input from '#/components/ui/Input';
-import FormTitle from '#/components/ui/Form-Title';
+import FormField from '@/components/ui/Form-Field';
+import Input from '@/components/ui/Input';
+import FormTitle from '@/components/ui/Form-Title';
 import Button from '@/components/ui/Button';
 
 function ForgotPasswordForm() {

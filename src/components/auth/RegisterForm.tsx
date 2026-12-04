@@ -12,9 +12,9 @@ import { UserRound, Mail, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 
 // Components
-import FormField from '#/components/ui/Form-Field';
-import Input from '#/components/ui/Input';
-import FormTitle from '#/components/ui/Form-Title';
+import FormField from '@/components/ui/Form-Field';
+import Input from '@/components/ui/Input';
+import FormTitle from '@/components/ui/Form-Title';
 import Button from '@/components/ui/Button';
 
 // //Validation schemas

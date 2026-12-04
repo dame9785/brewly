@@ -15,9 +15,9 @@ import { Lock } from 'lucide-react';
 import { resetPasswordSchema } from '@/validations/auth-schemas/reset-password-schema';
 
 // Components
-import FormField from '#/components/ui/Form-Field';
+import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
-import FormTitle from '#/components/ui/Form-Title';
+import FormTitle from '@/components/ui/Form-Title';
 import Button from '@/components/ui/Button';
 
 function ResetPasswordForm() {

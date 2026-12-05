@@ -18,6 +18,10 @@ export const useCartStore = create<CartStore>()(
       // Add product to cart.
       addItem: (item) =>
         set((state) => {
+          if (item.stock <= 0) {
+            return state;
+          }
+
           const existingItem = state.items.find((cartItem) => cartItem.productId === item.productId);
 
           if (existingItem) {
@@ -33,10 +37,6 @@ export const useCartStore = create<CartStore>()(
             };
           }
 
-          if (item.stock <= 0) {
-            return state;
-          }
-
           return {
             items: [...state.items, { ...item, quantity: 1 }],
           };
@@ -50,14 +50,31 @@ export const useCartStore = create<CartStore>()(
 
       // Update product quantity.
       updateQuantity: (productId, quantity) =>
-        set((state) => ({
-          items:
-            quantity <= 0
-              ? state.items.filter((item) => item.productId !== productId)
-              : state.items.map((item) =>
-                  item.productId === productId ? { ...item, quantity: Math.min(quantity, item.stock) } : item,
-                ),
-        })),
+        set((state) => {
+          const item = state.items.find((cartItem) => cartItem.productId === productId);
+
+          // Product does not exist in cart.
+          if (!item) return state;
+
+          // Ensure quantity is a valid integer.
+          const safeQuantity = Number.isFinite(quantity) ? Math.floor(quantity) : 0;
+
+          // Remove product if quantity is zero or less.
+          if (safeQuantity <= 0) {
+            return {
+              items: state.items.filter((cartItem) => cartItem.productId !== productId),
+            };
+          }
+
+          // Never exceed available stock.
+          const newQuantity = Math.min(safeQuantity, item.stock);
+
+          return {
+            items: state.items.map((cartItem) =>
+              cartItem.productId === productId ? { ...cartItem, quantity: newQuantity } : cartItem,
+            ),
+          };
+        }),
 
       // Clear entire cart.
       clearCart: () => set({ items: [] }),

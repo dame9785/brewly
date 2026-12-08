@@ -9,6 +9,37 @@
 * 🟢 You can import this file directly.
 */
 
+export const BeanType = {
+  ARABICA: 'ARABICA',
+  ROBUSTA: 'ROBUSTA',
+  BLEND: 'BLEND',
+  OTHER: 'OTHER'
+} as const
+
+export type BeanType = (typeof BeanType)[keyof typeof BeanType]
+
+
+export const RoastLevel = {
+  LIGHT: 'LIGHT',
+  MEDIUM: 'MEDIUM',
+  MEDIUM_DARK: 'MEDIUM_DARK',
+  DARK: 'DARK'
+} as const
+
+export type RoastLevel = (typeof RoastLevel)[keyof typeof RoastLevel]
+
+
+export const ProcessMethod = {
+  WASHED: 'WASHED',
+  NATURAL: 'NATURAL',
+  HONEY: 'HONEY',
+  ANAEROBIC: 'ANAEROBIC',
+  OTHER: 'OTHER'
+} as const
+
+export type ProcessMethod = (typeof ProcessMethod)[keyof typeof ProcessMethod]
+
+
 export const UserRole = {
   USER: 'USER',
   ADMIN: 'ADMIN'

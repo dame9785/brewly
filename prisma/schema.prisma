@@ -24,7 +24,7 @@ model Product {
   id          Int      @id @default(autoincrement())
   name        String
   slug        String   @unique
-  description  String?
+  description String?
   sku         String   @unique
   price       Decimal  @db.Decimal(10, 2)
   stock       Int      @default(0)
@@ -33,6 +33,24 @@ model Product {
   weightGrams Int?
   isActive    Boolean  @default(true)
   isFeatured  Boolean  @default(false)
+
+  // Coffee information
+  originCountry       String?
+  originRegion        String?
+  beanType            BeanType?
+  roastLevel          RoastLevel?
+  processMethod       ProcessMethod?
+  tastingNotes        String[] @default([])
+  acidity             Int?
+  body                Int?
+  recommendedMethods  String[] @default([])
+
+  // Admin & SEO
+  costPrice       Decimal?  @db.Decimal(10, 2)
+  barcode         String?   @unique
+  lowStockThreshold Int     @default(5)
+  metaTitle       String?
+  metaDescription String?
 
   categoryId  Int
   category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
@@ -104,6 +122,30 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+//ENUMS
+
+enum BeanType {
+  ARABICA
+  ROBUSTA
+  BLEND
+  OTHER
+}
+
+enum RoastLevel {
+  LIGHT
+  MEDIUM
+  MEDIUM_DARK
+  DARK
+}
+
+enum ProcessMethod {
+  WASHED
+  NATURAL
+  HONEY
+  ANAEROBIC
+  OTHER
 }
 
 enum UserRole {

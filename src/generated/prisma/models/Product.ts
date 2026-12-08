@@ -31,6 +31,10 @@ export type ProductAvgAggregateOutputType = {
   price: runtime.Decimal | null
   stock: number | null
   weightGrams: number | null
+  acidity: number | null
+  body: number | null
+  costPrice: runtime.Decimal | null
+  lowStockThreshold: number | null
   categoryId: number | null
 }
 
@@ -39,6 +43,10 @@ export type ProductSumAggregateOutputType = {
   price: runtime.Decimal | null
   stock: number | null
   weightGrams: number | null
+  acidity: number | null
+  body: number | null
+  costPrice: runtime.Decimal | null
+  lowStockThreshold: number | null
   categoryId: number | null
 }
 
@@ -55,6 +63,18 @@ export type ProductMinAggregateOutputType = {
   weightGrams: number | null
   isActive: boolean | null
   isFeatured: boolean | null
+  originCountry: string | null
+  originRegion: string | null
+  beanType: $Enums.BeanType | null
+  roastLevel: $Enums.RoastLevel | null
+  processMethod: $Enums.ProcessMethod | null
+  acidity: number | null
+  body: number | null
+  costPrice: runtime.Decimal | null
+  barcode: string | null
+  lowStockThreshold: number | null
+  metaTitle: string | null
+  metaDescription: string | null
   categoryId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -73,6 +93,18 @@ export type ProductMaxAggregateOutputType = {
   weightGrams: number | null
   isActive: boolean | null
   isFeatured: boolean | null
+  originCountry: string | null
+  originRegion: string | null
+  beanType: $Enums.BeanType | null
+  roastLevel: $Enums.RoastLevel | null
+  processMethod: $Enums.ProcessMethod | null
+  acidity: number | null
+  body: number | null
+  costPrice: runtime.Decimal | null
+  barcode: string | null
+  lowStockThreshold: number | null
+  metaTitle: string | null
+  metaDescription: string | null
   categoryId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -91,6 +123,20 @@ export type ProductCountAggregateOutputType = {
   weightGrams: number
   isActive: number
   isFeatured: number
+  originCountry: number
+  originRegion: number
+  beanType: number
+  roastLevel: number
+  processMethod: number
+  tastingNotes: number
+  acidity: number
+  body: number
+  recommendedMethods: number
+  costPrice: number
+  barcode: number
+  lowStockThreshold: number
+  metaTitle: number
+  metaDescription: number
   categoryId: number
   createdAt: number
   updatedAt: number
@@ -103,6 +149,10 @@ export type ProductAvgAggregateInputType = {
   price?: true
   stock?: true
   weightGrams?: true
+  acidity?: true
+  body?: true
+  costPrice?: true
+  lowStockThreshold?: true
   categoryId?: true
 }
 
@@ -111,6 +161,10 @@ export type ProductSumAggregateInputType = {
   price?: true
   stock?: true
   weightGrams?: true
+  acidity?: true
+  body?: true
+  costPrice?: true
+  lowStockThreshold?: true
   categoryId?: true
 }
 
@@ -127,6 +181,18 @@ export type ProductMinAggregateInputType = {
   weightGrams?: true
   isActive?: true
   isFeatured?: true
+  originCountry?: true
+  originRegion?: true
+  beanType?: true
+  roastLevel?: true
+  processMethod?: true
+  acidity?: true
+  body?: true
+  costPrice?: true
+  barcode?: true
+  lowStockThreshold?: true
+  metaTitle?: true
+  metaDescription?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -145,6 +211,18 @@ export type ProductMaxAggregateInputType = {
   weightGrams?: true
   isActive?: true
   isFeatured?: true
+  originCountry?: true
+  originRegion?: true
+  beanType?: true
+  roastLevel?: true
+  processMethod?: true
+  acidity?: true
+  body?: true
+  costPrice?: true
+  barcode?: true
+  lowStockThreshold?: true
+  metaTitle?: true
+  metaDescription?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -163,6 +241,20 @@ export type ProductCountAggregateInputType = {
   weightGrams?: true
   isActive?: true
   isFeatured?: true
+  originCountry?: true
+  originRegion?: true
+  beanType?: true
+  roastLevel?: true
+  processMethod?: true
+  tastingNotes?: true
+  acidity?: true
+  body?: true
+  recommendedMethods?: true
+  costPrice?: true
+  barcode?: true
+  lowStockThreshold?: true
+  metaTitle?: true
+  metaDescription?: true
   categoryId?: true
   createdAt?: true
   updatedAt?: true
@@ -268,6 +360,20 @@ export type ProductGroupByOutputType = {
   weightGrams: number | null
   isActive: boolean
   isFeatured: boolean
+  originCountry: string | null
+  originRegion: string | null
+  beanType: $Enums.BeanType | null
+  roastLevel: $Enums.RoastLevel | null
+  processMethod: $Enums.ProcessMethod | null
+  tastingNotes: string[]
+  acidity: number | null
+  body: number | null
+  recommendedMethods: string[]
+  costPrice: runtime.Decimal | null
+  barcode: string | null
+  lowStockThreshold: number
+  metaTitle: string | null
+  metaDescription: string | null
   categoryId: number
   createdAt: Date
   updatedAt: Date
@@ -309,6 +415,20 @@ export type ProductWhereInput = {
   weightGrams?: Prisma.IntNullableFilter<"Product"> | number | null
   isActive?: Prisma.BoolFilter<"Product"> | boolean
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
+  originCountry?: Prisma.StringNullableFilter<"Product"> | string | null
+  originRegion?: Prisma.StringNullableFilter<"Product"> | string | null
+  beanType?: Prisma.EnumBeanTypeNullableFilter<"Product"> | $Enums.BeanType | null
+  roastLevel?: Prisma.EnumRoastLevelNullableFilter<"Product"> | $Enums.RoastLevel | null
+  processMethod?: Prisma.EnumProcessMethodNullableFilter<"Product"> | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.StringNullableListFilter<"Product">
+  acidity?: Prisma.IntNullableFilter<"Product"> | number | null
+  body?: Prisma.IntNullableFilter<"Product"> | number | null
+  recommendedMethods?: Prisma.StringNullableListFilter<"Product">
+  costPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.StringNullableFilter<"Product"> | string | null
+  lowStockThreshold?: Prisma.IntFilter<"Product"> | number
+  metaTitle?: Prisma.StringNullableFilter<"Product"> | string | null
+  metaDescription?: Prisma.StringNullableFilter<"Product"> | string | null
   categoryId?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -328,6 +448,20 @@ export type ProductOrderByWithRelationInput = {
   weightGrams?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  originCountry?: Prisma.SortOrderInput | Prisma.SortOrder
+  originRegion?: Prisma.SortOrderInput | Prisma.SortOrder
+  beanType?: Prisma.SortOrderInput | Prisma.SortOrder
+  roastLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  processMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  tastingNotes?: Prisma.SortOrder
+  acidity?: Prisma.SortOrderInput | Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendedMethods?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  barcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -338,6 +472,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   slug?: string
   sku?: string
+  barcode?: string
   AND?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
@@ -350,11 +485,24 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   weightGrams?: Prisma.IntNullableFilter<"Product"> | number | null
   isActive?: Prisma.BoolFilter<"Product"> | boolean
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
+  originCountry?: Prisma.StringNullableFilter<"Product"> | string | null
+  originRegion?: Prisma.StringNullableFilter<"Product"> | string | null
+  beanType?: Prisma.EnumBeanTypeNullableFilter<"Product"> | $Enums.BeanType | null
+  roastLevel?: Prisma.EnumRoastLevelNullableFilter<"Product"> | $Enums.RoastLevel | null
+  processMethod?: Prisma.EnumProcessMethodNullableFilter<"Product"> | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.StringNullableListFilter<"Product">
+  acidity?: Prisma.IntNullableFilter<"Product"> | number | null
+  body?: Prisma.IntNullableFilter<"Product"> | number | null
+  recommendedMethods?: Prisma.StringNullableListFilter<"Product">
+  costPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lowStockThreshold?: Prisma.IntFilter<"Product"> | number
+  metaTitle?: Prisma.StringNullableFilter<"Product"> | string | null
+  metaDescription?: Prisma.StringNullableFilter<"Product"> | string | null
   categoryId?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
-}, "id" | "slug" | "sku">
+}, "id" | "slug" | "sku" | "barcode">
 
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -369,6 +517,20 @@ export type ProductOrderByWithAggregationInput = {
   weightGrams?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  originCountry?: Prisma.SortOrderInput | Prisma.SortOrder
+  originRegion?: Prisma.SortOrderInput | Prisma.SortOrder
+  beanType?: Prisma.SortOrderInput | Prisma.SortOrder
+  roastLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  processMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  tastingNotes?: Prisma.SortOrder
+  acidity?: Prisma.SortOrderInput | Prisma.SortOrder
+  body?: Prisma.SortOrderInput | Prisma.SortOrder
+  recommendedMethods?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  barcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -395,6 +557,20 @@ export type ProductScalarWhereWithAggregatesInput = {
   weightGrams?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   isFeatured?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  originCountry?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  originRegion?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  beanType?: Prisma.EnumBeanTypeNullableWithAggregatesFilter<"Product"> | $Enums.BeanType | null
+  roastLevel?: Prisma.EnumRoastLevelNullableWithAggregatesFilter<"Product"> | $Enums.RoastLevel | null
+  processMethod?: Prisma.EnumProcessMethodNullableWithAggregatesFilter<"Product"> | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.StringNullableListFilter<"Product">
+  acidity?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
+  body?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
+  recommendedMethods?: Prisma.StringNullableListFilter<"Product">
+  costPrice?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  lowStockThreshold?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  metaTitle?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  metaDescription?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   categoryId?: Prisma.IntWithAggregatesFilter<"Product"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -412,6 +588,20 @@ export type ProductCreateInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
@@ -430,6 +620,20 @@ export type ProductUncheckedCreateInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   categoryId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -447,6 +651,20 @@ export type ProductUpdateInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
@@ -465,6 +683,20 @@ export type ProductUncheckedUpdateInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -483,6 +715,20 @@ export type ProductCreateManyInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   categoryId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -500,6 +746,20 @@ export type ProductUpdateManyMutationInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,6 +777,20 @@ export type ProductUncheckedUpdateManyInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -532,6 +806,14 @@ export type ProductOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -545,6 +827,20 @@ export type ProductCountOrderByAggregateInput = {
   weightGrams?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  originCountry?: Prisma.SortOrder
+  originRegion?: Prisma.SortOrder
+  beanType?: Prisma.SortOrder
+  roastLevel?: Prisma.SortOrder
+  processMethod?: Prisma.SortOrder
+  tastingNotes?: Prisma.SortOrder
+  acidity?: Prisma.SortOrder
+  body?: Prisma.SortOrder
+  recommendedMethods?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -555,6 +851,10 @@ export type ProductAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   weightGrams?: Prisma.SortOrder
+  acidity?: Prisma.SortOrder
+  body?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
@@ -571,6 +871,18 @@ export type ProductMaxOrderByAggregateInput = {
   weightGrams?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  originCountry?: Prisma.SortOrder
+  originRegion?: Prisma.SortOrder
+  beanType?: Prisma.SortOrder
+  roastLevel?: Prisma.SortOrder
+  processMethod?: Prisma.SortOrder
+  acidity?: Prisma.SortOrder
+  body?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -589,6 +901,18 @@ export type ProductMinOrderByAggregateInput = {
   weightGrams?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  originCountry?: Prisma.SortOrder
+  originRegion?: Prisma.SortOrder
+  beanType?: Prisma.SortOrder
+  roastLevel?: Prisma.SortOrder
+  processMethod?: Prisma.SortOrder
+  acidity?: Prisma.SortOrder
+  body?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -599,6 +923,10 @@ export type ProductSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   weightGrams?: Prisma.SortOrder
+  acidity?: Prisma.SortOrder
+  body?: Prisma.SortOrder
+  costPrice?: Prisma.SortOrder
+  lowStockThreshold?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
 
@@ -644,6 +972,14 @@ export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreatetastingNotesInput = {
+  set: string[]
+}
+
+export type ProductCreaterecommendedMethodsInput = {
+  set: string[]
+}
+
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -660,6 +996,36 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableEnumBeanTypeFieldUpdateOperationsInput = {
+  set?: $Enums.BeanType | null
+}
+
+export type NullableEnumRoastLevelFieldUpdateOperationsInput = {
+  set?: $Enums.RoastLevel | null
+}
+
+export type NullableEnumProcessMethodFieldUpdateOperationsInput = {
+  set?: $Enums.ProcessMethod | null
+}
+
+export type ProductUpdatetastingNotesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ProductUpdaterecommendedMethodsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type ProductCreateWithoutCategoryInput = {
   name: string
   slug: string
@@ -672,6 +1038,20 @@ export type ProductCreateWithoutCategoryInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -689,6 +1069,20 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -735,6 +1129,20 @@ export type ProductScalarWhereInput = {
   weightGrams?: Prisma.IntNullableFilter<"Product"> | number | null
   isActive?: Prisma.BoolFilter<"Product"> | boolean
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
+  originCountry?: Prisma.StringNullableFilter<"Product"> | string | null
+  originRegion?: Prisma.StringNullableFilter<"Product"> | string | null
+  beanType?: Prisma.EnumBeanTypeNullableFilter<"Product"> | $Enums.BeanType | null
+  roastLevel?: Prisma.EnumRoastLevelNullableFilter<"Product"> | $Enums.RoastLevel | null
+  processMethod?: Prisma.EnumProcessMethodNullableFilter<"Product"> | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.StringNullableListFilter<"Product">
+  acidity?: Prisma.IntNullableFilter<"Product"> | number | null
+  body?: Prisma.IntNullableFilter<"Product"> | number | null
+  recommendedMethods?: Prisma.StringNullableListFilter<"Product">
+  costPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.StringNullableFilter<"Product"> | string | null
+  lowStockThreshold?: Prisma.IntFilter<"Product"> | number
+  metaTitle?: Prisma.StringNullableFilter<"Product"> | string | null
+  metaDescription?: Prisma.StringNullableFilter<"Product"> | string | null
   categoryId?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -753,6 +1161,20 @@ export type ProductCreateManyCategoryInput = {
   weightGrams?: number | null
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: string | null
+  originRegion?: string | null
+  beanType?: $Enums.BeanType | null
+  roastLevel?: $Enums.RoastLevel | null
+  processMethod?: $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductCreatetastingNotesInput | string[]
+  acidity?: number | null
+  body?: number | null
+  recommendedMethods?: Prisma.ProductCreaterecommendedMethodsInput | string[]
+  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: string | null
+  lowStockThreshold?: number
+  metaTitle?: string | null
+  metaDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -769,6 +1191,20 @@ export type ProductUpdateWithoutCategoryInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -786,6 +1222,20 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -803,6 +1253,20 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   weightGrams?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  originCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originRegion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beanType?: Prisma.NullableEnumBeanTypeFieldUpdateOperationsInput | $Enums.BeanType | null
+  roastLevel?: Prisma.NullableEnumRoastLevelFieldUpdateOperationsInput | $Enums.RoastLevel | null
+  processMethod?: Prisma.NullableEnumProcessMethodFieldUpdateOperationsInput | $Enums.ProcessMethod | null
+  tastingNotes?: Prisma.ProductUpdatetastingNotesInput | string[]
+  acidity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  body?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  recommendedMethods?: Prisma.ProductUpdaterecommendedMethodsInput | string[]
+  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -822,6 +1286,20 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   weightGrams?: boolean
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: boolean
+  originRegion?: boolean
+  beanType?: boolean
+  roastLevel?: boolean
+  processMethod?: boolean
+  tastingNotes?: boolean
+  acidity?: boolean
+  body?: boolean
+  recommendedMethods?: boolean
+  costPrice?: boolean
+  barcode?: boolean
+  lowStockThreshold?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -841,6 +1319,20 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weightGrams?: boolean
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: boolean
+  originRegion?: boolean
+  beanType?: boolean
+  roastLevel?: boolean
+  processMethod?: boolean
+  tastingNotes?: boolean
+  acidity?: boolean
+  body?: boolean
+  recommendedMethods?: boolean
+  costPrice?: boolean
+  barcode?: boolean
+  lowStockThreshold?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -860,6 +1352,20 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weightGrams?: boolean
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: boolean
+  originRegion?: boolean
+  beanType?: boolean
+  roastLevel?: boolean
+  processMethod?: boolean
+  tastingNotes?: boolean
+  acidity?: boolean
+  body?: boolean
+  recommendedMethods?: boolean
+  costPrice?: boolean
+  barcode?: boolean
+  lowStockThreshold?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -879,12 +1385,26 @@ export type ProductSelectScalar = {
   weightGrams?: boolean
   isActive?: boolean
   isFeatured?: boolean
+  originCountry?: boolean
+  originRegion?: boolean
+  beanType?: boolean
+  roastLevel?: boolean
+  processMethod?: boolean
+  tastingNotes?: boolean
+  acidity?: boolean
+  body?: boolean
+  recommendedMethods?: boolean
+  costPrice?: boolean
+  barcode?: boolean
+  lowStockThreshold?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
   categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "sku" | "price" | "stock" | "imageUrl" | "brand" | "weightGrams" | "isActive" | "isFeatured" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "sku" | "price" | "stock" | "imageUrl" | "brand" | "weightGrams" | "isActive" | "isFeatured" | "originCountry" | "originRegion" | "beanType" | "roastLevel" | "processMethod" | "tastingNotes" | "acidity" | "body" | "recommendedMethods" | "costPrice" | "barcode" | "lowStockThreshold" | "metaTitle" | "metaDescription" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
 }
@@ -913,6 +1433,20 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     weightGrams: number | null
     isActive: boolean
     isFeatured: boolean
+    originCountry: string | null
+    originRegion: string | null
+    beanType: $Enums.BeanType | null
+    roastLevel: $Enums.RoastLevel | null
+    processMethod: $Enums.ProcessMethod | null
+    tastingNotes: string[]
+    acidity: number | null
+    body: number | null
+    recommendedMethods: string[]
+    costPrice: runtime.Decimal | null
+    barcode: string | null
+    lowStockThreshold: number
+    metaTitle: string | null
+    metaDescription: string | null
     categoryId: number
     createdAt: Date
     updatedAt: Date
@@ -1352,6 +1886,20 @@ export interface ProductFieldRefs {
   readonly weightGrams: Prisma.FieldRef<"Product", 'Int'>
   readonly isActive: Prisma.FieldRef<"Product", 'Boolean'>
   readonly isFeatured: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly originCountry: Prisma.FieldRef<"Product", 'String'>
+  readonly originRegion: Prisma.FieldRef<"Product", 'String'>
+  readonly beanType: Prisma.FieldRef<"Product", 'BeanType'>
+  readonly roastLevel: Prisma.FieldRef<"Product", 'RoastLevel'>
+  readonly processMethod: Prisma.FieldRef<"Product", 'ProcessMethod'>
+  readonly tastingNotes: Prisma.FieldRef<"Product", 'String[]'>
+  readonly acidity: Prisma.FieldRef<"Product", 'Int'>
+  readonly body: Prisma.FieldRef<"Product", 'Int'>
+  readonly recommendedMethods: Prisma.FieldRef<"Product", 'String[]'>
+  readonly costPrice: Prisma.FieldRef<"Product", 'Decimal'>
+  readonly barcode: Prisma.FieldRef<"Product", 'String'>
+  readonly lowStockThreshold: Prisma.FieldRef<"Product", 'Int'>
+  readonly metaTitle: Prisma.FieldRef<"Product", 'String'>
+  readonly metaDescription: Prisma.FieldRef<"Product", 'String'>
   readonly categoryId: Prisma.FieldRef<"Product", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>

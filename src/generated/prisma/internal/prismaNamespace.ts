@@ -932,6 +932,20 @@ export const ProductScalarFieldEnum = {
   weightGrams: 'weightGrams',
   isActive: 'isActive',
   isFeatured: 'isFeatured',
+  originCountry: 'originCountry',
+  originRegion: 'originRegion',
+  beanType: 'beanType',
+  roastLevel: 'roastLevel',
+  processMethod: 'processMethod',
+  tastingNotes: 'tastingNotes',
+  acidity: 'acidity',
+  body: 'body',
+  recommendedMethods: 'recommendedMethods',
+  costPrice: 'costPrice',
+  barcode: 'barcode',
+  lowStockThreshold: 'lowStockThreshold',
+  metaTitle: 'metaTitle',
+  metaDescription: 'metaDescription',
   categoryId: 'categoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1089,6 +1103,48 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BeanType'
+ */
+export type EnumBeanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BeanType'>
+    
+
+
+/**
+ * Reference to a field of type 'BeanType[]'
+ */
+export type ListEnumBeanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BeanType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'RoastLevel'
+ */
+export type EnumRoastLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RoastLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'RoastLevel[]'
+ */
+export type ListEnumRoastLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RoastLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProcessMethod'
+ */
+export type EnumProcessMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProcessMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'ProcessMethod[]'
+ */
+export type ListEnumProcessMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProcessMethod[]'>
     
 
 

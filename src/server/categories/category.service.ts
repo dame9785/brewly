@@ -7,62 +7,88 @@ import {
   updateCategory,
 } from '@/server/categories/category.repository';
 
+import { AppError } from '@/server/errors/AppError';
+import { handlePrismaError } from '@/server/errors/handlePrismaError';
+
 import type { Prisma } from '@/generated/prisma/client';
 import type { FeaturedCategory } from '@/types/categories';
 
 // Create a category.
 export async function createCategoryService(data: Prisma.CategoryCreateInput) {
-  return await createCategory(data);
+  try {
+    return await createCategory(data);
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }
 
-// Get all categories. (ADMIN ONLU)
+// Get all categories. (ADMIN ONLY)
 export async function getCategoriesService() {
-  return await getCategories();
+  try {
+    return await getCategories();
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }
 
 // Get a category by ID. (ADMIN ONLY)
 export async function getCategoryByIdService(id: number) {
-  const category = await getCategoryById(id);
+  try {
+    const category = await getCategoryById(id);
 
-  if (!category) {
-    throw new Error('Category not found.');
+    if (!category) {
+      throw new AppError({
+        statusCode: 404,
+        code: 'NOT_FOUND',
+        message: 'The requested category could not be found.',
+      });
+    }
+
+    return category;
+  } catch (error) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+
+    handlePrismaError(error);
   }
-
-  return category;
 }
 
 // Delete a category after validating that it can be removed.
 export async function deleteCategoryService(id: number) {
-  // Find category and count its related products.
-  const category = await getCategoryById(id);
+  const category = await getCategoryByIdService(id);
 
-  // Ensure the category exists.
-  if (!category) {
-    throw new Error('Category not found.');
-  }
-
-  // Prevent deletion if products are assigned to the category.
   if (category._count.products > 0) {
-    throw new Error(`Cannot delete this category because it contains ${category._count.products} products.`);
+    throw new AppError({
+      statusCode: 409,
+      code: 'CONFLICT',
+      message: 'This category cannot be deleted because it contains products.',
+    });
   }
 
-  return await deleteCategory(id);
+  try {
+    return await deleteCategory(id);
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }
 
 // Get the first 3 active categories for the homepage.
 export async function getFeaturedCategoriesService(): Promise<FeaturedCategory[]> {
-  return await getFeaturedCategories();
+  try {
+    return await getFeaturedCategories();
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }
 
 // Update a category.
 export async function updateCategoryService(id: number, data: Prisma.CategoryUpdateInput) {
-  // Ensure the category exists.
-  const category = await getCategoryById(id);
+  await getCategoryByIdService(id);
 
-  if (!category) {
-    throw new Error('Category not found.');
+  try {
+    return await updateCategory(id, data);
+  } catch (error) {
+    handlePrismaError(error);
   }
-
-  // Update category in database.
-  return await updateCategory(id, data);
 }

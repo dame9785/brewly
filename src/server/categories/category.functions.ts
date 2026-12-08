@@ -1,10 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
-import { getRequestHeaders } from '@tanstack/react-start/server';
 
 import { del } from '@vercel/blob';
 import { z } from 'zod';
-
-import { auth } from '@/lib/auth/auth';
 
 import { categorySchema } from '@/validations/category/category-schema';
 
@@ -17,36 +14,28 @@ import {
   getFeaturedCategoriesService,
 } from '@/server/categories/category.service';
 
-// ==========================================
-// SHARED – AUTHORIZATION
-// ==========================================
+import { requireAdmin } from '#/lib/auth/auth-guards';
 
-// Ensure the current user has ADMIN access.
-async function requireAdmin() {
-  const session = await auth.api.getSession({
-    headers: getRequestHeaders(),
-  });
-
-  if (!session || session.user.role !== 'ADMIN') {
-    throw new Error('Unauthorized: Admin access required.');
-  }
-
-  return session;
-}
+// Middlewares for handling errors & global errorFn
+import { errorHandlingMiddleware } from '@/server/middleware/error-handling.middleware';
+import { AppError } from '@/server/errors/AppError';
 
 // ==========================================
 // ADMIN – CATEGORY MANAGEMENT
 // ==========================================
 
 // Get all categories.
-export const getCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
-  await requireAdmin();
+export const getCategoriesFn = createServerFn({ method: 'GET' })
+  .middleware([errorHandlingMiddleware])
+  .handler(async () => {
+    await requireAdmin();
 
-  return await getCategoriesService();
-});
+    return getCategoriesService();
+  });
 
 // Get a category by ID.
 export const getCategoryByIdFn = createServerFn({ method: 'GET' })
+  .middleware([errorHandlingMiddleware])
   .validator(
     z.object({
       id: z.number().int().positive(),
@@ -60,6 +49,7 @@ export const getCategoryByIdFn = createServerFn({ method: 'GET' })
 
 // Create a category.
 export const createCategoryFn = createServerFn({ method: 'POST' })
+  .middleware([errorHandlingMiddleware])
   .validator(categorySchema)
   .handler(async ({ data }) => {
     await requireAdmin();
@@ -75,6 +65,7 @@ export const createCategoryFn = createServerFn({ method: 'POST' })
 
 // Update an existing category.
 export const updateCategoryFn = createServerFn({ method: 'POST' })
+  .middleware([errorHandlingMiddleware])
   .validator(
     categorySchema.extend({
       id: z.number().int().positive(),
@@ -94,6 +85,7 @@ export const updateCategoryFn = createServerFn({ method: 'POST' })
 
 // Delete a category.
 export const deleteCategoryFn = createServerFn({ method: 'POST' })
+  .middleware([errorHandlingMiddleware])
   .validator(
     z.object({
       id: z.number().int().positive(),
@@ -114,6 +106,7 @@ export const deleteCategoryFn = createServerFn({ method: 'POST' })
 
 // Delete a category image from Vercel Blob.
 export const deleteCategoryImageFn = createServerFn({ method: 'POST' })
+  .middleware([errorHandlingMiddleware])
   .validator(
     z.object({
       url: z.string().url(),
@@ -126,10 +119,15 @@ export const deleteCategoryImageFn = createServerFn({ method: 'POST' })
 
     // Only allow deleting images from the category folder.
     if (
+      imageUrl.protocol !== 'https:' ||
       !imageUrl.hostname.endsWith('.public.blob.vercel-storage.com') ||
       !imageUrl.pathname.startsWith('/categories/')
     ) {
-      throw new Error('Invalid category image URL.');
+      throw new AppError({
+        statusCode: 400,
+        code: 'VALIDATION_ERROR',
+        message: 'The image URL is invalid.',
+      });
     }
 
     await del(data.url);
@@ -142,6 +140,8 @@ export const deleteCategoryImageFn = createServerFn({ method: 'POST' })
 // ==========================================
 
 // Get the first 3 active categories for the homepage.
-export const getFeaturedCategoriesFn = createServerFn({ method: 'GET' }).handler(async () => {
-  return await getFeaturedCategoriesService();
-});
+export const getFeaturedCategoriesFn = createServerFn({ method: 'GET' })
+  .middleware([errorHandlingMiddleware])
+  .handler(async () => {
+    return getFeaturedCategoriesService();
+  });

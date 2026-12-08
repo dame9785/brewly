@@ -2,18 +2,55 @@ import { Prisma } from '@/generated/prisma/client';
 
 import { AppError } from './AppError';
 
+const UNIQUE_FIELD_MESSAGES: Record<string, string> = {
+  slug: 'This slug is already in use. Please choose another slug.',
+  sku: 'This SKU already exists. Please enter a different SKU.',
+  barcode: 'This barcode already exists. Please enter a different barcode.',
+};
+
+function getUniqueField(target: unknown): string | undefined {
+  if (!target) return undefined;
+
+  const targets = Array.isArray(target) ? target : [target];
+
+  const normalizedTargets = targets
+    .filter((value): value is string => typeof value === 'string')
+    .map((value) => value.toLowerCase().split(/[^a-z0-9]+/));
+
+  return Object.keys(UNIQUE_FIELD_MESSAGES).find((field) => normalizedTargets.some((parts) => parts.includes(field)));
+}
+
 export function handlePrismaError(error: unknown): never {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     switch (error.code) {
-      // Unique constraint violation.
-      case 'P2002':
+      case 'P2002': {
+        console.error('[PRISMA P2002 DEBUG]', {
+          code: error.code,
+          meta: error.meta,
+          target: error.meta?.target,
+          message: error.message,
+        });
+
+        const field = getUniqueField(error.meta?.target);
+
+        console.log('[DETECTED UNIQUE FIELD]', field);
+
+        if (field) {
+          throw new AppError({
+            statusCode: 409,
+            code: 'CONFLICT',
+            message: UNIQUE_FIELD_MESSAGES[field],
+            field,
+          });
+        }
+
         throw new AppError({
           statusCode: 409,
           code: 'CONFLICT',
           message: 'A record with this information already exists.',
         });
+      }
 
-      // Record not found.
       case 'P2025':
         throw new AppError({
           statusCode: 404,
@@ -21,7 +58,6 @@ export function handlePrismaError(error: unknown): never {
           message: 'The requested record could not be found.',
         });
 
-      // Foreign key constraint violation.
       case 'P2003':
         throw new AppError({
           statusCode: 409,
@@ -31,6 +67,5 @@ export function handlePrismaError(error: unknown): never {
     }
   }
 
-  // Unknown errors are handled by the global error handler.
   throw error;
 }

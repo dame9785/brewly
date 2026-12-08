@@ -2,6 +2,7 @@ import { getActiveProducts, getActiveProductBySlug, createProduct } from '@/serv
 import { handlePrismaError } from '../errors/handlePrismaError';
 
 import type { CreateProductInput } from '@/types/products';
+import { Prisma } from '#/generated/prisma/client';
 
 // ==========================================
 // PUBLIC – PRODUCT CATALOG
@@ -30,6 +31,17 @@ export async function createProductService(data: CreateProductInput) {
   try {
     return await createProduct(data);
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      console.error('[PRODUCT CREATE ERROR]', {
+        code: error.code,
+        meta: error.meta,
+        target: error.meta?.target,
+        message: error.message,
+      });
+    } else {
+      console.error('[PRODUCT CREATE UNKNOWN ERROR]', error);
+    }
+
     handlePrismaError(error);
   }
 }

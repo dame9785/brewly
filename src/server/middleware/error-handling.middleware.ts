@@ -11,7 +11,7 @@ export const errorHandlingMiddleware = createMiddleware({
   } catch (error: unknown) {
     const safeError = handleServerError(error);
 
-    // Create a new error without exposing the original error or its cause.
-    throw new Error(safeError.error.message);
+    // Preserve structured error information for the client.
+    throw new Error(JSON.stringify(safeError));
   }
 });

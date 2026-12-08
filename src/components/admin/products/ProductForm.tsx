@@ -19,6 +19,47 @@ import ProductCategory from '@/components/admin/products/form/ProductCategory';
 import useAdminCategories from '@/hooks/categories/useAdminCategories';
 import type { CategoryList } from '@/types/categories';
 
+type ProductServerError = {
+  success: false;
+  error: {
+    code: string;
+    message: string;
+    field?: string;
+  };
+};
+
+function parseProductServerError(error: unknown): ProductServerError['error'] {
+  if (!(error instanceof Error)) {
+    return {
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'Something went wrong. Please try again.',
+    };
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(error.message);
+
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'error' in parsed &&
+      typeof parsed.error === 'object' &&
+      parsed.error !== null &&
+      'message' in parsed.error &&
+      typeof parsed.error.message === 'string'
+    ) {
+      return parsed.error as ProductServerError['error'];
+    }
+  } catch {
+    // The error was not a serialized server error.
+  }
+
+  return {
+    code: 'INTERNAL_SERVER_ERROR',
+    message: error.message || 'Something went wrong. Please try again.',
+  };
+}
+
 type Props = {
   mode: 'create' | 'edit';
 };
@@ -80,8 +121,18 @@ function ProductForm({ mode }: Props) {
         form.reset();
         setIsSlugManuallyEdited(false);
       } catch (error) {
+        const serverError = parseProductServerError(error);
+
+        if (serverError.field) {
+          form.setFieldMeta(serverError.field as any, (meta) => ({
+            ...meta,
+            errors: [serverError.message],
+            isTouched: true,
+          }));
+        }
+
         toast.error('Failed to save product', {
-          description: error instanceof Error ? error.message : 'Something went wrong. Please try again.',
+          description: serverError.message,
         });
       }
     },

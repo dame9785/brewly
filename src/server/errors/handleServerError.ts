@@ -5,6 +5,7 @@ export type SafeErrorResponse = {
   error: {
     code: string;
     message: string;
+    field?: string;
   };
 };
 
@@ -23,11 +24,11 @@ export function handleServerError(error: unknown): SafeErrorResponse {
       error: {
         code: error.code,
         message: error.message,
+        ...(error.field ? { field: error.field } : {}),
       },
     };
   }
 
-  // Log unexpected errors on the server only.
   console.error('[SERVER ERROR]', error);
 
   return INTERNAL_ERROR_RESPONSE;

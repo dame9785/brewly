@@ -66,6 +66,10 @@ function CategoryForm({ mode, initialData }: Props) {
 
           form.reset();
           setSelectedFileName('');
+
+          await navigate({
+            to: '/admin/products',
+          });
         } else {
           // Ensure category exists before updating.
           if (!initialData) {

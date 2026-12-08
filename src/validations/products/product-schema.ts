@@ -1,16 +1,18 @@
 import { z } from 'zod';
 
-/*
- * Converts required string values into numbers.
- * Empty values are rejected before conversion.
- */
-const requiredNumber = (schema: z.ZodNumber) =>
-  z.string().trim().min(1, 'This field is required.').transform(Number).pipe(schema);
+// ==========================================
+// NUMBER HELPERS
+// ==========================================
 
-/*
- * Converts empty string values into null.
- * Non-empty values are converted into numbers.
- */
+const requiredNumber = (schema: z.ZodNumber) =>
+  z
+    .string()
+    .trim()
+    .min(1, 'This field is required.')
+    .refine((value) => Number.isFinite(Number(value)), 'Please enter a valid number.')
+    .transform(Number)
+    .pipe(schema);
+
 const nullableNumber = (schema: z.ZodNumber) =>
   z
     .string()
@@ -18,9 +20,21 @@ const nullableNumber = (schema: z.ZodNumber) =>
     .transform((value) => (value === '' ? null : Number(value)))
     .pipe(schema.nullable());
 
-/*
- * Product validation schema.
- */
+// ==========================================
+// TEXT HELPERS
+// ==========================================
+
+const optionalText = (maxLength: number, message: string) =>
+  z
+    .string()
+    .trim()
+    .max(maxLength, message)
+    .transform((value) => (value === '' ? null : value));
+
+// ==========================================
+// PRODUCT SCHEMA
+// ==========================================
+
 export const productSchema = z.object({
   // Basic information.
   name: z
@@ -36,19 +50,22 @@ export const productSchema = z.object({
     .max(120, 'Slug cannot exceed 120 characters.')
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug can only contain lowercase letters, numbers and hyphens.'),
 
-  description: z.string().trim().max(2000, 'Description cannot exceed 2000 characters.'),
+  description: optionalText(2000, 'Description cannot exceed 2000 characters.'),
 
   sku: z.string().trim().min(2, 'SKU must contain at least 2 characters.').max(50, 'SKU cannot exceed 50 characters.'),
 
   imageUrl: z
     .string()
     .trim()
-    .refine((value) => value === '' || z.url().safeParse(value).success, 'Please enter a valid image URL.'),
+    .transform((value) => (value === '' ? null : value))
+    .pipe(z.url('Please enter a valid image URL.').nullable()),
 
-  brand: z.string().trim().max(100, 'Brand cannot exceed 100 characters.'),
+  brand: optionalText(100, 'Brand cannot exceed 100 characters.'),
 
   // Price and inventory.
-  price: requiredNumber(z.number().positive('Price must be greater than 0.')),
+  price: requiredNumber(
+    z.number().positive('Price must be greater than 0.').max(99999999.99, 'Price exceeds the maximum allowed value.'),
+  ),
 
   stock: requiredNumber(z.number().int('Stock must be a whole number.').min(0, 'Stock cannot be negative.')),
 
@@ -57,9 +74,9 @@ export const productSchema = z.object({
   ),
 
   // Coffee information.
-  originCountry: z.string().trim(),
+  originCountry: optionalText(100, 'Country cannot exceed 100 characters.'),
 
-  originRegion: z.string().trim(),
+  originRegion: optionalText(100, 'Region cannot exceed 100 characters.'),
 
   beanType: z.enum(['ARABICA', 'ROBUSTA', 'BLEND', 'OTHER']).nullable(),
 
@@ -80,15 +97,24 @@ export const productSchema = z.object({
   recommendedMethods: z.array(z.string().trim().min(1)),
 
   // Admin and SEO.
-  costPrice: nullableNumber(z.number().min(0, 'Cost price cannot be negative.')),
+  costPrice: nullableNumber(
+    z
+      .number()
+      .min(0, 'Cost price cannot be negative.')
+      .max(99999999.99, 'Cost price exceeds the maximum allowed value.'),
+  ),
 
-  barcode: z.string().trim(),
+  barcode: z
+    .string()
+    .trim()
+    .transform((value) => (value === '' ? null : value))
+    .pipe(z.string().max(50, 'Barcode cannot exceed 50 characters.').nullable()),
 
   lowStockThreshold: requiredNumber(z.number().int().min(0, 'Low stock threshold cannot be negative.')),
 
-  metaTitle: z.string().trim().max(70, 'Meta title cannot exceed 70 characters.'),
+  metaTitle: optionalText(70, 'Meta title cannot exceed 70 characters.'),
 
-  metaDescription: z.string().trim().max(160, 'Meta description cannot exceed 160 characters.'),
+  metaDescription: optionalText(160, 'Meta description cannot exceed 160 characters.'),
 
   // Relations and status.
   categoryId: requiredNumber(z.number().int().positive('Please select a category.')),
@@ -98,12 +124,10 @@ export const productSchema = z.object({
   isFeatured: z.boolean(),
 });
 
-/*
- * Input values used by TanStack Form.
- */
+// ==========================================
+// TYPES
+// ==========================================
+
 export type ProductFormValues = z.input<typeof productSchema>;
 
-/*
- * Parsed values after successful Zod validation.
- */
 export type ValidatedProductValues = z.output<typeof productSchema>;

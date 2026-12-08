@@ -1,0 +1,133 @@
+import { useState } from 'react';
+import { upload } from '@vercel/blob/client';
+import { ImagePlus, Trash2, Upload } from 'lucide-react';
+import { toast } from 'sonner';
+
+import FormField from '@/components/ui/Form-Field';
+
+type Props = {
+  form: any;
+};
+
+function ProductImageUpload({ form }: Props) {
+  const [isUploading, setIsUploading] = useState(false);
+  const [selectedFileName, setSelectedFileName] = useState('');
+
+  // Upload product image to Vercel Blob.
+  const handleImageUpload = async (file: File) => {
+    try {
+      // Validate file type and size.
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+      if (!allowedTypes.includes(file.type)) {
+        toast.error('Invalid image format', {
+          description: 'Please upload a JPEG, PNG or WebP image.',
+        });
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Image is too large', {
+          description: 'Maximum image size is 5 MB.',
+        });
+        return;
+      }
+
+      setIsUploading(true);
+
+      // Upload image to Vercel Blob.
+      const blob = await upload(`products/${file.name}`, file, {
+        access: 'public',
+        handleUploadUrl: '/api/blob',
+      });
+
+      // Update the product form with the uploaded image URL.
+      form.setFieldValue('imageUrl', blob.url);
+      setSelectedFileName(file.name);
+
+      toast.success('Image uploaded successfully!');
+    } catch (error) {
+      toast.error('Image upload failed', {
+        description: error instanceof Error ? error.message : 'Something went wrong. Please try again.',
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  // Remove selected product image.
+  const handleRemoveImage = () => {
+    form.setFieldValue('imageUrl', '');
+    setSelectedFileName('');
+  };
+
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-lg font-semibold">Product image</h2>
+        <p className="text-muted-foreground mt-1 text-sm">Upload a product image for your coffee.</p>
+      </div>
+
+      <form.Field name="imageUrl">
+        {(field: any) => (
+          <FormField label="Product image" htmlFor="productImage" icon={<ImagePlus size={16} />}>
+            <div className="space-y-4">
+              {/* Image preview */}
+              {field.state.value && (
+                <div className="relative w-fit">
+                  <img
+                    src={field.state.value}
+                    alt="Product preview"
+                    className="h-40 w-40 rounded-lg border object-cover"
+                  />
+
+                  {/* Remove image button */}
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="bg-destructive text-destructive-foreground absolute -top-2 -right-2 rounded-full p-2"
+                    aria-label="Remove product image"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              )}
+
+              {/* Image upload input */}
+              <label
+                htmlFor="productImage"
+                className="border-input hover:bg-muted flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-6 transition-colors"
+              >
+                <Upload size={18} />
+                <span>{isUploading ? 'Uploading image...' : 'Choose product image'}</span>
+                <input
+                  id="productImage"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  disabled={isUploading}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+
+                    if (file) {
+                      void handleImageUpload(file);
+                    }
+
+                    e.target.value = '';
+                  }}
+                />
+              </label>
+
+              {/* Selected image information */}
+              {selectedFileName && <p className="text-muted-foreground text-sm">Selected: {selectedFileName}</p>}
+
+              <p className="text-muted-foreground text-xs">JPEG, PNG or WebP. Maximum file size: 5 MB.</p>
+            </div>
+          </FormField>
+        )}
+      </form.Field>
+    </section>
+  );
+}
+
+export default ProductImageUpload;

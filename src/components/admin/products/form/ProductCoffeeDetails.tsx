@@ -1,0 +1,201 @@
+import { useState } from 'react';
+import { Coffee, Globe, MapPin, Sparkles } from 'lucide-react';
+
+import FormField from '@/components/ui/Form-Field';
+import Input from '@/components/ui/Input';
+
+type Props = {
+  form: any;
+};
+
+function ProductCoffeeDetails({ form }: Props) {
+  // Local state for comma-separated input fields
+  const [tastingNotesInput, setTastingNotesInput] = useState('');
+  const [recommendedMethodsInput, setRecommendedMethodsInput] = useState('');
+
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-lg font-semibold">Coffee details</h2>
+        <p className="text-muted-foreground mt-1 text-sm">Add origin, bean characteristics and flavor profile.</p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Origin country */}
+        <form.Field name="originCountry">
+          {(field: any) => (
+            <FormField label="Origin country" htmlFor={field.name} icon={<Globe size={16} />}>
+              <Input
+                id={field.name}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="Ethiopia"
+              />
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Origin region */}
+        <form.Field name="originRegion">
+          {(field: any) => (
+            <FormField label="Origin region" htmlFor={field.name} icon={<MapPin size={16} />}>
+              <Input
+                id={field.name}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="Yirgacheffe"
+              />
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Bean type */}
+        <form.Field name="beanType">
+          {(field: any) => (
+            <FormField label="Bean type" htmlFor={field.name} icon={<Coffee size={16} />}>
+              <select
+                id={field.name}
+                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                value={field.state.value ?? ''}
+                onChange={(e) => field.handleChange(e.target.value || null)}
+              >
+                <option value="">Select bean type</option>
+                <option value="ARABICA">Arabica</option>
+                <option value="ROBUSTA">Robusta</option>
+                <option value="BLEND">Blend</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Roast level */}
+        <form.Field name="roastLevel">
+          {(field: any) => (
+            <FormField label="Roast level" htmlFor={field.name} icon={<Coffee size={16} />}>
+              <select
+                id={field.name}
+                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                value={field.state.value ?? ''}
+                onChange={(e) => field.handleChange(e.target.value || null)}
+              >
+                <option value="">Select roast level</option>
+                <option value="LIGHT">Light</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="MEDIUM_DARK">Medium dark</option>
+                <option value="DARK">Dark</option>
+              </select>
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Process method */}
+        <form.Field name="processMethod">
+          {(field: any) => (
+            <FormField label="Process method" htmlFor={field.name} icon={<Sparkles size={16} />}>
+              <select
+                id={field.name}
+                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                value={field.state.value ?? ''}
+                onChange={(e) => field.handleChange(e.target.value || null)}
+              >
+                <option value="">Select process method</option>
+                <option value="WASHED">Washed</option>
+                <option value="NATURAL">Natural</option>
+                <option value="HONEY">Honey</option>
+                <option value="ANAEROBIC">Anaerobic</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Acidity */}
+        <form.Field name="acidity">
+          {(field: any) => (
+            <FormField label="Acidity" htmlFor={field.name} description="Rate from 1 (low) to 5 (high).">
+              <Input
+                id={field.name}
+                type="number"
+                min="1"
+                max="5"
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="3"
+              />
+            </FormField>
+          )}
+        </form.Field>
+
+        {/* Body */}
+        <form.Field name="body">
+          {(field: any) => (
+            <FormField label="Body" htmlFor={field.name} description="Rate from 1 (light) to 5 (full).">
+              <Input
+                id={field.name}
+                type="number"
+                min="1"
+                max="5"
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="3"
+              />
+            </FormField>
+          )}
+        </form.Field>
+      </div>
+
+      {/* Tasting notes */}
+      <form.Field name="tastingNotes">
+        {(field: any) => (
+          <FormField label="Tasting notes" htmlFor="tastingNotes" description="Enter flavor notes separated by commas.">
+            <Input
+              id="tastingNotes"
+              value={tastingNotesInput}
+              onChange={(e) => {
+                const value = e.target.value;
+                setTastingNotesInput(value);
+                field.handleChange(
+                  value
+                    .split(',')
+                    .map((note) => note.trim())
+                    .filter(Boolean),
+                );
+              }}
+              placeholder="Chocolate, Citrus, Floral"
+            />
+          </FormField>
+        )}
+      </form.Field>
+
+      {/* Recommended brewing methods */}
+      <form.Field name="recommendedMethods">
+        {(field: any) => (
+          <FormField
+            label="Recommended brewing methods"
+            htmlFor="recommendedMethods"
+            description="Enter methods separated by commas."
+          >
+            <Input
+              id="recommendedMethods"
+              value={recommendedMethodsInput}
+              onChange={(e) => {
+                const value = e.target.value;
+                setRecommendedMethodsInput(value);
+                field.handleChange(
+                  value
+                    .split(',')
+                    .map((method) => method.trim())
+                    .filter(Boolean),
+                );
+              }}
+              placeholder="V60, Espresso, French Press"
+            />
+          </FormField>
+        )}
+      </form.Field>
+    </section>
+  );
+}
+
+export default ProductCoffeeDetails;

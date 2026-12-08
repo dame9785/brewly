@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import type { ProductCatalog, ProductDetails } from '@/types/products';
+import type { ProductCatalog, ProductDetails, CreateProductInput } from '@/types/products';
 
 // ==========================================
 // PUBLIC – PRODUCT CATALOG
@@ -54,5 +54,28 @@ export async function getActiveProductBySlug(slug: string): Promise<ProductDetai
   return {
     ...product,
     price: product.price.toString(),
+  };
+}
+
+// Create a new product.
+export async function createProduct(data: CreateProductInput) {
+  const product = await prisma.product.create({
+    data: {
+      ...data,
+      description: data.description || null,
+      imageUrl: data.imageUrl || null,
+      brand: data.brand || null,
+      originCountry: data.originCountry || null,
+      originRegion: data.originRegion || null,
+      barcode: data.barcode || null,
+      metaTitle: data.metaTitle || null,
+      metaDescription: data.metaDescription || null,
+    },
+  });
+
+  return {
+    ...product,
+    price: product.price.toString(),
+    costPrice: product.costPrice?.toString() ?? null,
   };
 }

@@ -1,5 +1,7 @@
-import { getActiveProducts, getActiveProductBySlug } from '@/server/products/product.repository';
+import { getActiveProducts, getActiveProductBySlug, createProduct } from '@/server/products/product.repository';
 import { handlePrismaError } from '../errors/handlePrismaError';
+
+import type { CreateProductInput } from '@/types/products';
 
 // ==========================================
 // PUBLIC – PRODUCT CATALOG
@@ -18,6 +20,15 @@ export async function getActiveProductsService() {
 export async function getActiveProductBySlugService(slug: string) {
   try {
     return await getActiveProductBySlug(slug);
+  } catch (error) {
+    handlePrismaError(error);
+  }
+}
+
+// Create a new product.
+export async function createProductService(data: CreateProductInput) {
+  try {
+    return await createProduct(data);
   } catch (error) {
     handlePrismaError(error);
   }

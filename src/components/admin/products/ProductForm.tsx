@@ -30,7 +30,11 @@ import ProductImageUpload from '@/components/admin/products/form/ProductImageUpl
 import ProductSeo from '@/components/admin/products/form/ProductSeo';
 import ProductCategory from '@/components/admin/products/form/ProductCategory';
 
-function ProductForm() {
+type Props = {
+  mode: 'create' | 'edit';
+};
+
+function ProductForm({ mode }: Props) {
   const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
 
   // Fetch categories using TanStack Query.
@@ -111,13 +115,21 @@ function ProductForm() {
 
   return (
     <form
+      className="border-border bg-surface w-full max-w-xl rounded-xl border p-6 shadow-sm sm:p-8"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
         form.handleSubmit();
       }}
     >
-      <FormTitle title="Create product" description="Add a new coffee product to your Brewly webshop." />
+      <FormTitle
+        title={mode === 'create' ? 'Create product' : 'Update product'}
+        description={
+          mode === 'create'
+            ? 'Add a new coffee product to your Brewly webshop.'
+            : 'Update the information for this product. '
+        }
+      />
 
       <div className="space-y-6">
         {/* Product information */}

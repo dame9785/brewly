@@ -1,7 +1,11 @@
 import { Barcode, Coins, Package, Scale, Warehouse } from 'lucide-react';
 
+// Components
 import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
+
+// Zod validation schema
+import { productSchema } from '@/validations/products/product-schema';
 
 type Props = {
   form: any;
@@ -17,7 +21,12 @@ function ProductPricingInventory({ form }: Props) {
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Selling price */}
-        <form.Field name="price">
+        <form.Field
+          name="price"
+          validators={{
+            onBlur: productSchema.shape.price,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Selling price"
@@ -39,7 +48,12 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Cost price */}
-        <form.Field name="costPrice">
+        <form.Field
+          name="costPrice"
+          validators={{
+            onBlur: productSchema.shape.costPrice,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Cost price"
@@ -62,7 +76,12 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Stock quantity */}
-        <form.Field name="stock">
+        <form.Field
+          name="stock"
+          validators={{
+            onBlur: productSchema.shape.stock,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Stock quantity"
@@ -74,6 +93,7 @@ function ProductPricingInventory({ form }: Props) {
                 id={field.name}
                 type="number"
                 min="0"
+                step="1"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
                 placeholder="0"
@@ -83,7 +103,12 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Low stock threshold */}
-        <form.Field name="lowStockThreshold">
+        <form.Field
+          name="lowStockThreshold"
+          validators={{
+            onBlur: productSchema.shape.lowStockThreshold,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Low stock threshold"
@@ -96,6 +121,7 @@ function ProductPricingInventory({ form }: Props) {
                 id={field.name}
                 type="number"
                 min="0"
+                step="1"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
                 placeholder="5"
@@ -105,9 +131,19 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Barcode */}
-        <form.Field name="barcode">
+        <form.Field
+          name="barcode"
+          validators={{
+            onBlur: productSchema.shape.barcode,
+          }}
+        >
           {(field: any) => (
-            <FormField label="Barcode" htmlFor={field.name} icon={<Barcode size={16} />}>
+            <FormField
+              label="Barcode"
+              htmlFor={field.name}
+              icon={<Barcode size={16} />}
+              error={field.state.meta.errors.join(', ')}
+            >
               <Input
                 id={field.name}
                 value={field.state.value}
@@ -119,7 +155,12 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Product weight */}
-        <form.Field name="weightGrams">
+        <form.Field
+          name="weightGrams"
+          validators={{
+            onBlur: productSchema.shape.weightGrams,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Weight (grams)"
@@ -132,6 +173,7 @@ function ProductPricingInventory({ form }: Props) {
                 id={field.name}
                 type="number"
                 min="1"
+                step="1"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
                 placeholder="250"

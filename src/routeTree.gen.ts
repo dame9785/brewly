@@ -19,6 +19,7 @@ import { Route as ApiBlobRouteImport } from './routes/api/blob'
 import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
 import { Route as AdminCategoriesIndexRouteImport } from './routes/admin/categories/index'
 import { Route as AdminCategoriesCreateRouteImport } from './routes/admin/categories/create'
+import { Route as AdminProductsCreateRouteImport } from './routes/admin/products/create'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminCategoriesCategoryIdEditRouteImport } from './routes/admin/categories/$categoryId/edit'
 
@@ -72,6 +73,11 @@ const AdminCategoriesCreateRoute = AdminCategoriesCreateRouteImport.update({
   path: '/admin/categories/create',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminProductsCreateRoute = AdminProductsCreateRouteImport.update({
+  id: '/admin/products/create',
+  path: '/admin/products/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/api/blob': typeof ApiBlobRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/categories/create': typeof AdminCategoriesCreateRoute
+  '/admin/products/create': typeof AdminProductsCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/categories/': typeof AdminCategoriesIndexRoute
   '/admin/categories/$categoryId/edit': typeof AdminCategoriesCategoryIdEditRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/api/blob': typeof ApiBlobRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/categories/create': typeof AdminCategoriesCreateRoute
+  '/admin/products/create': typeof AdminProductsCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/categories': typeof AdminCategoriesIndexRoute
   '/admin/categories/$categoryId/edit': typeof AdminCategoriesCategoryIdEditRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/api/blob': typeof ApiBlobRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/categories/create': typeof AdminCategoriesCreateRoute
+  '/admin/products/create': typeof AdminProductsCreateRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/categories/': typeof AdminCategoriesIndexRoute
   '/admin/categories/$categoryId/edit': typeof AdminCategoriesCategoryIdEditRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/api/blob'
     | '/products/$slug'
     | '/admin/categories/create'
+    | '/admin/products/create'
     | '/api/auth/$'
     | '/admin/categories/'
     | '/admin/categories/$categoryId/edit'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/api/blob'
     | '/products/$slug'
     | '/admin/categories/create'
+    | '/admin/products/create'
     | '/api/auth/$'
     | '/admin/categories'
     | '/admin/categories/$categoryId/edit'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/api/blob'
     | '/products/$slug'
     | '/admin/categories/create'
+    | '/admin/products/create'
     | '/api/auth/$'
     | '/admin/categories/'
     | '/admin/categories/$categoryId/edit'
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   ApiBlobRoute: typeof ApiBlobRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   AdminCategoriesCreateRoute: typeof AdminCategoriesCreateRoute
+  AdminProductsCreateRoute: typeof AdminProductsCreateRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   AdminCategoriesIndexRoute: typeof AdminCategoriesIndexRoute
   AdminCategoriesCategoryIdEditRoute: typeof AdminCategoriesCategoryIdEditRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCategoriesCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/products/create': {
+      id: '/admin/products/create'
+      path: '/admin/products/create'
+      fullPath: '/admin/products/create'
+      preLoaderRoute: typeof AdminProductsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBlobRoute: ApiBlobRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   AdminCategoriesCreateRoute: AdminCategoriesCreateRoute,
+  AdminProductsCreateRoute: AdminProductsCreateRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   AdminCategoriesIndexRoute: AdminCategoriesIndexRoute,
   AdminCategoriesCategoryIdEditRoute: AdminCategoriesCategoryIdEditRoute,

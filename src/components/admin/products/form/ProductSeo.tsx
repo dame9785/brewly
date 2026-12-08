@@ -1,8 +1,12 @@
 import { Search } from 'lucide-react';
 
+// Components
 import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
+
+// Zod validation schema
+import { productSchema } from '@/validations/products/product-schema';
 
 type Props = {
   form: any;
@@ -18,7 +22,12 @@ function ProductSeo({ form }: Props) {
 
       <div className="space-y-4">
         {/* SEO meta title */}
-        <form.Field name="metaTitle">
+        <form.Field
+          name="metaTitle"
+          validators={{
+            onBlur: productSchema.shape.metaTitle,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Meta title"
@@ -44,7 +53,12 @@ function ProductSeo({ form }: Props) {
         </form.Field>
 
         {/* SEO meta description */}
-        <form.Field name="metaDescription">
+        <form.Field
+          name="metaDescription"
+          validators={{
+            onBlur: productSchema.shape.metaDescription,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Meta description"

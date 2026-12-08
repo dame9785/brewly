@@ -1,8 +1,12 @@
 import { FileText, Package, Tag } from 'lucide-react';
 
+// Components
 import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
+
+// Zod validation schema
+import { productSchema } from '@/validations/products/product-schema';
 
 type Props = {
   form: any;
@@ -19,7 +23,12 @@ function ProductInformation({ form, onNameChange, onSlugChange }: Props) {
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Product name */}
-        <form.Field name="name">
+        <form.Field
+          name="name"
+          validators={{
+            onBlur: productSchema.shape.name,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Product name"
@@ -38,7 +47,12 @@ function ProductInformation({ form, onNameChange, onSlugChange }: Props) {
         </form.Field>
 
         {/* Slug */}
-        <form.Field name="slug">
+        <form.Field
+          name="slug"
+          validators={{
+            onBlur: productSchema.shape.slug,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="Slug"
@@ -58,7 +72,12 @@ function ProductInformation({ form, onNameChange, onSlugChange }: Props) {
         </form.Field>
 
         {/* SKU */}
-        <form.Field name="sku">
+        <form.Field
+          name="sku"
+          validators={{
+            onBlur: productSchema.shape.sku,
+          }}
+        >
           {(field: any) => (
             <FormField
               label="SKU"
@@ -78,9 +97,19 @@ function ProductInformation({ form, onNameChange, onSlugChange }: Props) {
         </form.Field>
 
         {/* Brand */}
-        <form.Field name="brand">
+        <form.Field
+          name="brand"
+          validators={{
+            onBlur: productSchema.shape.brand,
+          }}
+        >
           {(field: any) => (
-            <FormField label="Brand" htmlFor={field.name} icon={<Tag size={16} />}>
+            <FormField
+              label="Brand"
+              htmlFor={field.name}
+              icon={<Tag size={16} />}
+              error={field.state.meta.errors.join(', ')}
+            >
               <Input
                 id={field.name}
                 value={field.state.value}
@@ -93,13 +122,19 @@ function ProductInformation({ form, onNameChange, onSlugChange }: Props) {
       </div>
 
       {/* Description */}
-      <form.Field name="description">
+      <form.Field
+        name="description"
+        validators={{
+          onBlur: productSchema.shape.description,
+        }}
+      >
         {(field: any) => (
           <FormField
             label="Description"
             htmlFor={field.name}
             icon={<FileText size={16} />}
             description="Describe the coffee, its flavor and what makes it special."
+            error={field.state.meta.errors.join(', ')}
           >
             <Textarea
               id={field.name}

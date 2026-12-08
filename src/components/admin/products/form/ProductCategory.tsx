@@ -2,6 +2,7 @@ import { FolderOpen } from 'lucide-react';
 
 // Components
 import FormField from '@/components/ui/Form-Field';
+import Select from '@/components/ui/Select';
 
 // Types
 import type { Category } from '@/types/categories';
@@ -16,6 +17,11 @@ type Props = {
 };
 
 function ProductCategory({ form, categories, isPending }: Props) {
+  const options = categories.map((category) => ({
+    value: String(category.id),
+    label: category.name,
+  }));
+
   return (
     <section className="space-y-4">
       <div>
@@ -23,7 +29,6 @@ function ProductCategory({ form, categories, isPending }: Props) {
         <p className="text-muted-foreground mt-1 text-sm">Select the category for this product.</p>
       </div>
 
-      {/* Product category */}
       <form.Field
         name="categoryId"
         validators={{
@@ -37,22 +42,16 @@ function ProductCategory({ form, categories, isPending }: Props) {
             icon={<FolderOpen size={16} />}
             error={field.state.meta.errors.join(', ')}
           >
-            <select
+            <Select
               id={field.name}
-              disabled={isPending || categories.length === 0}
+              name={field.name}
               value={field.state.value}
-              onChange={(e) => field.handleChange(e.target.value)}
+              onValueChange={field.handleChange}
               onBlur={field.handleBlur}
-              className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <option value="">{isPending ? 'Loading categories...' : 'Select a category'}</option>
-
-              {categories.map((category) => (
-                <option key={category.id} value={String(category.id)}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
+              options={options}
+              placeholder={isPending ? 'Loading categories...' : 'Select a category'}
+              disabled={isPending || categories.length === 0}
+            />
           </FormField>
         )}
       </form.Field>

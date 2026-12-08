@@ -1,9 +1,11 @@
 import { useState } from 'react';
+
 import { Coffee, Globe, MapPin, Sparkles } from 'lucide-react';
 
 // Components
 import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
+import Select from '@/components/ui/Select';
 
 // Zod validation schema
 import { productSchema } from '@/validations/products/product-schema';
@@ -13,7 +15,7 @@ type Props = {
 };
 
 function ProductCoffeeDetails({ form }: Props) {
-  // Local state for comma-separated input fields
+  // Local state for comma-separated input fields.
   const [tastingNotesInput, setTastingNotesInput] = useState('');
   const [recommendedMethodsInput, setRecommendedMethodsInput] = useState('');
 
@@ -87,18 +89,20 @@ function ProductCoffeeDetails({ form }: Props) {
               icon={<Coffee size={16} />}
               error={field.state.meta.errors.join(', ')}
             >
-              <select
+              <Select
                 id={field.name}
-                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                name={field.name}
                 value={field.state.value ?? ''}
-                onChange={(e) => field.handleChange(e.target.value || null)}
-              >
-                <option value="">Select bean type</option>
-                <option value="ARABICA">Arabica</option>
-                <option value="ROBUSTA">Robusta</option>
-                <option value="BLEND">Blend</option>
-                <option value="OTHER">Other</option>
-              </select>
+                onValueChange={(value) => field.handleChange(value || null)}
+                onBlur={field.handleBlur}
+                placeholder="Select bean type"
+                options={[
+                  { value: 'ARABICA', label: 'Arabica' },
+                  { value: 'ROBUSTA', label: 'Robusta' },
+                  { value: 'BLEND', label: 'Blend' },
+                  { value: 'OTHER', label: 'Other' },
+                ]}
+              />
             </FormField>
           )}
         </form.Field>
@@ -117,18 +121,20 @@ function ProductCoffeeDetails({ form }: Props) {
               icon={<Coffee size={16} />}
               error={field.state.meta.errors.join(', ')}
             >
-              <select
+              <Select
                 id={field.name}
-                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                name={field.name}
                 value={field.state.value ?? ''}
-                onChange={(e) => field.handleChange(e.target.value || null)}
-              >
-                <option value="">Select roast level</option>
-                <option value="LIGHT">Light</option>
-                <option value="MEDIUM">Medium</option>
-                <option value="MEDIUM_DARK">Medium dark</option>
-                <option value="DARK">Dark</option>
-              </select>
+                onValueChange={(value) => field.handleChange(value || null)}
+                onBlur={field.handleBlur}
+                placeholder="Select roast level"
+                options={[
+                  { value: 'LIGHT', label: 'Light' },
+                  { value: 'MEDIUM', label: 'Medium' },
+                  { value: 'MEDIUM_DARK', label: 'Medium dark' },
+                  { value: 'DARK', label: 'Dark' },
+                ]}
+              />
             </FormField>
           )}
         </form.Field>
@@ -147,19 +153,21 @@ function ProductCoffeeDetails({ form }: Props) {
               icon={<Sparkles size={16} />}
               error={field.state.meta.errors.join(', ')}
             >
-              <select
+              <Select
                 id={field.name}
-                className="border-input bg-background w-full rounded-md border px-3 py-2 text-sm"
+                name={field.name}
                 value={field.state.value ?? ''}
-                onChange={(e) => field.handleChange(e.target.value || null)}
-              >
-                <option value="">Select process method</option>
-                <option value="WASHED">Washed</option>
-                <option value="NATURAL">Natural</option>
-                <option value="HONEY">Honey</option>
-                <option value="ANAEROBIC">Anaerobic</option>
-                <option value="OTHER">Other</option>
-              </select>
+                onValueChange={(value) => field.handleChange(value || null)}
+                onBlur={field.handleBlur}
+                placeholder="Select process method"
+                options={[
+                  { value: 'WASHED', label: 'Washed' },
+                  { value: 'NATURAL', label: 'Natural' },
+                  { value: 'HONEY', label: 'Honey' },
+                  { value: 'ANAEROBIC', label: 'Anaerobic' },
+                  { value: 'OTHER', label: 'Other' },
+                ]}
+              />
             </FormField>
           )}
         </form.Field>

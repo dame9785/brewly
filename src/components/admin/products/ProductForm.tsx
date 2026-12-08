@@ -1,27 +1,18 @@
-// React
 import { useState } from 'react';
+import { Save } from 'lucide-react';
 
-// TanStack Form & Query
 import { useForm } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
-
-// Toast notifications
 import { toast } from 'sonner';
 
-// Server functions
 import { createProductFn } from '@/server/products/product.functions';
 import { getCategoriesFn } from '@/server/categories/category.functions';
 
-// Zod validation
 import { productSchema } from '@/validations/products/product-schema';
-
-// Types
 import type { Category } from '@/types/categories';
 
-// Utils
 import { createSlug } from '@/utils/createSlug';
 
-// Components
 import FormTitle from '#/components/ui/Form-Title';
 import ProductInformation from '@/components/admin/products/form/ProductInformation';
 import ProductPricingInventory from '@/components/admin/products/form/ProductPricingInventory';
@@ -29,6 +20,7 @@ import ProductCoffeeDetails from '@/components/admin/products/form/ProductCoffee
 import ProductImageUpload from '@/components/admin/products/form/ProductImageUpload';
 import ProductSeo from '@/components/admin/products/form/ProductSeo';
 import ProductCategory from '@/components/admin/products/form/ProductCategory';
+import Button from '#/components/ui/Button';
 
 type Props = {
   mode: 'create' | 'edit';
@@ -37,7 +29,8 @@ type Props = {
 function ProductForm({ mode }: Props) {
   const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
 
-  // Fetch categories using TanStack Query.
+  const isEditMode = mode === 'edit';
+
   const categoriesQuery = useQuery<Category[]>({
     queryKey: ['admin', 'categories'],
     queryFn: () => getCategoriesFn(),
@@ -45,7 +38,6 @@ function ProductForm({ mode }: Props) {
 
   const categories = categoriesQuery.data ?? [];
 
-  // Product form.
   const form = useForm({
     defaultValues: {
       name: '',
@@ -91,14 +83,13 @@ function ProductForm({ mode }: Props) {
         form.reset();
         setIsSlugManuallyEdited(false);
       } catch (error) {
-        toast.error('Failed to create product', {
+        toast.error('Failed to save product', {
           description: error instanceof Error ? error.message : 'Something went wrong. Please try again.',
         });
       }
     },
   });
 
-  // Automatically generate slug from product name.
   const handleNameChange = (name: string) => {
     form.setFieldValue('name', name);
 
@@ -107,65 +98,102 @@ function ProductForm({ mode }: Props) {
     }
   };
 
-  // Allow manual slug editing.
   const handleSlugChange = (slug: string) => {
     form.setFieldValue('slug', slug);
     setIsSlugManuallyEdited(slug.length > 0);
   };
 
+  const sectionClass = 'min-w-0 rounded-xl border border-border bg-surface p-4 sm:p-5';
+
   return (
     <form
-      className="border-border bg-surface w-full max-w-xl rounded-xl border p-6 shadow-sm sm:p-8"
-      onSubmit={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
+      className="mx-auto w-full max-w-6xl"
+      onSubmit={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
         form.handleSubmit();
       }}
     >
-      <FormTitle
-        title={mode === 'create' ? 'Create product' : 'Update product'}
-        description={
-          mode === 'create'
-            ? 'Add a new coffee product to your Brewly webshop.'
-            : 'Update the information for this product. '
-        }
-      />
+      {/* Page heading */}
+      <div className="mb-5">
+        <FormTitle
+          title={isEditMode ? 'Update product' : 'Create product'}
+          description={
+            isEditMode
+              ? 'Update the product information in your Brewly store.'
+              : 'Add a new coffee product to your Brewly store.'
+          }
+        />
+      </div>
 
-      <div className="space-y-6">
+      {/* Form sections */}
+      <div className="space-y-4">
         {/* Product information */}
-        <ProductInformation form={form} onNameChange={handleNameChange} onSlugChange={handleSlugChange} />
+        <section className={sectionClass}>
+          <ProductInformation form={form} onNameChange={handleNameChange} onSlugChange={handleSlugChange} />
+        </section>
 
-        {/* Pricing & inventory */}
-        <ProductPricingInventory form={form} />
+        {/* Pricing and category */}
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          <section className={sectionClass}>
+            <ProductPricingInventory form={form} />
+          </section>
+
+          <section className={sectionClass}>
+            <ProductCategory form={form} categories={categories} isPending={categoriesQuery.isPending} />
+
+            {categoriesQuery.isError && (
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <p className="text-destructive text-sm">Failed to load categories.</p>
+
+                <button
+                  type="button"
+                  onClick={() => categoriesQuery.refetch()}
+                  className="text-primary text-sm font-medium hover:underline"
+                >
+                  Try again
+                </button>
+              </div>
+            )}
+          </section>
+        </div>
 
         {/* Coffee details */}
-        <ProductCoffeeDetails form={form} />
+        <section className={sectionClass}>
+          <ProductCoffeeDetails form={form} />
+        </section>
 
-        {/* Product category */}
-        {categoriesQuery.isError && (
-          <p className="text-destructive text-sm">Failed to load categories. Please try again.</p>
-        )}
+        {/* Image and SEO */}
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          <section className={sectionClass}>
+            <ProductImageUpload form={form} />
+          </section>
 
-        {/* Product category */}
-        <ProductCategory form={form} categories={categories} isPending={categoriesQuery.isPending} />
+          <section className={sectionClass}>
+            <ProductSeo form={form} />
+          </section>
+        </div>
+      </div>
 
-        {/* Product image */}
-        <ProductImageUpload form={form} />
+      {/* Save bar */}
+      <div className="border-border bg-surface/95 sticky bottom-0 z-20 mt-5 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md sm:px-5">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+          <p className="text-muted-foreground hidden text-sm sm:block">
+            {isEditMode ? 'Remember to save your changes.' : 'Review your product before publishing.'}
+          </p>
 
-        {/* SEO settings */}
-        <ProductSeo form={form} />
-
-        {/* Submit product */}
-        <div className="flex justify-end border-t pt-6">
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (
-              <button
+              <Button
+                text={isSubmitting ? 'Saving...' : mode === 'create' ? 'Create product' : 'Update product'}
                 type="submit"
+                size="m"
+                variant="primary"
                 disabled={isSubmitting}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-w-40 items-center justify-center rounded-lg px-6 py-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full gap-2 sm:w-auto"
               >
-                {isSubmitting ? 'Creating product...' : 'Create product'}
-              </button>
+                {/* Din Button-komponent använder text-prop och renderar inte children */}
+              </Button>
             )}
           </form.Subscribe>
         </div>

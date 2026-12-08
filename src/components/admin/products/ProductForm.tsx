@@ -1,17 +1,9 @@
 import { useState } from 'react';
-
 import { useForm } from '@tanstack/react-form';
-import { useQuery } from '@tanstack/react-query';
-
 import { toast } from 'sonner';
 
 import { createProductFn } from '@/server/products/product.functions';
-import { getCategoriesFn } from '@/server/categories/category.functions';
-
 import { productSchema } from '@/validations/products/product-schema';
-
-import type { Category } from '@/types/categories';
-
 import { createSlug } from '@/utils/createSlug';
 
 import FormTitle from '#/components/ui/Form-Title';
@@ -24,6 +16,9 @@ import ProductImageUpload from '@/components/admin/products/form/ProductImageUpl
 import ProductSeo from '@/components/admin/products/form/ProductSeo';
 import ProductCategory from '@/components/admin/products/form/ProductCategory';
 
+import useAdminCategories from '@/hooks/categories/useAdminCategories';
+import type { CategoryList } from '@/types/categories';
+
 type Props = {
   mode: 'create' | 'edit';
 };
@@ -34,12 +29,8 @@ function ProductForm({ mode }: Props) {
   const isEditMode = mode === 'edit';
 
   // Fetch categories.
-  const categoriesQuery = useQuery<Category[]>({
-    queryKey: ['admin', 'categories'],
-    queryFn: () => getCategoriesFn(),
-  });
-
-  const categories = categoriesQuery.data ?? [];
+  const categoriesQuery = useAdminCategories();
+  const categories: CategoryList = categoriesQuery.data ?? [];
 
   // Product form.
   const form = useForm({
@@ -72,7 +63,6 @@ function ProductForm({ mode }: Props) {
       isFeatured: false,
     },
 
-    // Zod validation integrated with TanStack Form.
     validators: {
       onSubmit: productSchema,
     },
@@ -117,77 +107,77 @@ function ProductForm({ mode }: Props) {
 
   return (
     <form
-      className="mx-auto w-full max-w-6xl"
+      className="mx-auto w-full max-w-7xl"
       onSubmit={(event) => {
         event.preventDefault();
         event.stopPropagation();
         form.handleSubmit();
       }}
     >
-      {/* Page heading */}
-      <div className="mb-5">
-        <FormTitle
-          title={isEditMode ? 'Update product' : 'Create product'}
-          description={
-            isEditMode
-              ? 'Update the product information in your Brewly store.'
-              : 'Add a new coffee product to your Brewly store.'
-          }
-        />
-      </div>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(300px,0.9fr)]">
+        {/* Main column */}
+        <div className="min-w-0 space-y-4">
+          {/* Product information */}
+          <section className={sectionClass}>
+            <FormTitle
+              title={isEditMode ? 'Update product' : 'Create product'}
+              description={
+                isEditMode
+                  ? 'Update the product information in your Brewly store.'
+                  : 'Add a new coffee product to your Brewly store.'
+              }
+            />
 
-      {/* Form sections */}
-      <div className="space-y-4">
-        {/* Product information */}
-        <section className={sectionClass}>
-          <ProductInformation form={form} onNameChange={handleNameChange} onSlugChange={handleSlugChange} />
-        </section>
+            <ProductInformation form={form} onNameChange={handleNameChange} onSlugChange={handleSlugChange} />
+          </section>
 
-        {/* Pricing and category */}
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          {/* Pricing and inventory */}
           <section className={sectionClass}>
             <ProductPricingInventory form={form} />
           </section>
 
+          {/* Coffee details */}
+          <section className={sectionClass}>
+            <ProductCoffeeDetails form={form} />
+          </section>
+        </div>
+
+        {/* Sidebar */}
+        <aside className="min-w-0 space-y-4">
+          {/* Category */}
           <section className={sectionClass}>
             <ProductCategory form={form} categories={categories} isPending={categoriesQuery.isPending} />
 
             {categoriesQuery.isError && (
-              <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-error text-sm">Failed to load categories.</p>
 
-                <button
+                <Button
+                  text="Try again"
                   type="button"
+                  size="s"
+                  variant="outline"
                   onClick={() => categoriesQuery.refetch()}
-                  className="text-primary text-sm font-medium hover:underline"
-                >
-                  Try again
-                </button>
+                />
               </div>
             )}
           </section>
-        </div>
 
-        {/* Coffee details */}
-        <section className={sectionClass}>
-          <ProductCoffeeDetails form={form} />
-        </section>
-
-        {/* Image and SEO */}
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          {/* Image upload */}
           <section className={sectionClass}>
             <ProductImageUpload form={form} />
           </section>
 
+          {/* SEO */}
           <section className={sectionClass}>
             <ProductSeo form={form} />
           </section>
-        </div>
+        </aside>
       </div>
 
       {/* Sticky save bar */}
       <div className="border-border bg-surface/95 sticky bottom-0 z-20 mt-5 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md sm:px-5">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3">
           <p className="text-muted-foreground hidden text-sm sm:block">
             {isEditMode ? 'Remember to save your changes.' : 'Review your product before publishing.'}
           </p>

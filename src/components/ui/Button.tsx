@@ -24,7 +24,7 @@ const sizes = {
 // BUTTON STYLES
 // ==========================================
 const baseStyles =
-  'inline-flex w-auto items-center justify-center rounded-xl font-semibold tracking-wide text-center cursor-pointer transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]';
+  'inline-flex w-auto cursor-pointer items-center justify-center rounded-xl font-semibold tracking-wide text-center cursor-pointer transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]';
 const variants = {
   primary:
     'bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 hover:brightness-110',

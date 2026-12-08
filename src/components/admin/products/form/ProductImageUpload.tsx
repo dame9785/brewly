@@ -4,6 +4,7 @@ import { ImagePlus, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 
 import FormField from '@/components/ui/Form-Field';
+import Button from '@/components/ui/Button';
 
 type Props = {
   form: any;
@@ -86,27 +87,21 @@ function ProductImageUpload({ form }: Props) {
                   />
 
                   {/* Remove image button */}
-                  <button
+                  <Button
+                    text=""
                     type="button"
+                    size="s"
+                    variant="primary"
                     onClick={handleRemoveImage}
                     disabled={isUploading}
-                    className="bg-destructive text-destructive-foreground absolute -top-2 -right-2 rounded-full p-2 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Remove product image"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90 absolute -top-2 -right-2 h-9 w-9 cursor-pointer rounded-full p-0"
+                  />
                 </div>
               )}
 
-              {/* Image upload input */}
-              <label
-                htmlFor="productImage"
-                className="border-input hover:bg-muted flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-6 transition-colors"
-              >
-                <Upload size={18} />
-
-                <span>{isUploading ? 'Uploading image...' : 'Choose product image'}</span>
-
+              {/* Image upload */}
+              <div className="flex flex-col gap-2">
                 <input
                   id="productImage"
                   type="file"
@@ -123,7 +118,22 @@ function ProductImageUpload({ form }: Props) {
                     e.target.value = '';
                   }}
                 />
-              </label>
+
+                <label htmlFor="productImage" className="w-fit">
+                  <Button
+                    text={isUploading ? 'Uploading image...' : 'Choose product image'}
+                    type="button"
+                    size="m"
+                    variant="outline"
+                    disabled={isUploading}
+                    className="pointer-events-none"
+                  />
+                </label>
+
+                {isUploading && (
+                  <p className="text-muted-foreground text-sm">Please wait while your image is uploaded.</p>
+                )}
+              </div>
 
               {/* Selected image information */}
               {selectedFileName && <p className="text-muted-foreground text-sm">Selected: {selectedFileName}</p>}

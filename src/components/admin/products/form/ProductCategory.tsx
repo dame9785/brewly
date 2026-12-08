@@ -1,163 +1,58 @@
-import { Barcode, Coins, Package, Scale, Warehouse } from 'lucide-react';
+import { FolderOpen } from 'lucide-react';
 
-// Components
 import FormField from '@/components/ui/Form-Field';
-import Input from '@/components/ui/Input';
+import Select from '@/components/ui/Select';
+
+import type { CategoryList } from '@/types/categories';
 
 type Props = {
   form: any;
+  categories: CategoryList;
+  isPending: boolean;
 };
 
-function ProductPricingInventory({ form }: Props) {
+function ProductCategory({ form, categories, isPending }: Props) {
+  const categoryOptions = categories.map((category) => ({
+    value: String(category.id),
+    label: category.name,
+  }));
+
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold">Pricing & Inventory</h2>
-        <p className="text-muted-foreground mt-1 text-sm">Manage product pricing, stock and inventory information.</p>
+        <h2 className="text-lg font-semibold">Category</h2>
+        <p className="text-muted-foreground mt-1 text-sm">Choose the category that best describes this product.</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {/* Selling price - Required */}
-        <form.Field name="price">
-          {(field: any) => (
-            <FormField
-              label="Selling price"
-              htmlFor={field.name}
-              icon={<Coins size={16} />}
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                type="number"
-                min="0"
-                step="0.01"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="149.00"
-              />
-            </FormField>
-          )}
-        </form.Field>
+      <form.Field name="categoryId">
+        {(field: any) => (
+          <FormField
+            label="Product category"
+            htmlFor={field.name}
+            icon={<FolderOpen size={16} />}
+            error={field.state.meta.errors[0]?.message}
+          >
+            <Select
+              id={field.name}
+              name={field.name}
+              value={field.state.value}
+              onValueChange={field.handleChange}
+              onBlur={field.handleBlur}
+              options={categoryOptions}
+              placeholder={isPending ? 'Loading categories...' : 'Select a category'}
+              disabled={isPending || categories.length === 0}
+            />
+          </FormField>
+        )}
+      </form.Field>
 
-        {/* Cost price - Optional */}
-        <form.Field name="costPrice">
-          {(field: any) => (
-            <FormField
-              label="Cost price"
-              htmlFor={field.name}
-              icon={<Coins size={16} />}
-              description="Your purchase cost per product. Optional."
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                type="number"
-                min="0"
-                step="0.01"
-                value={field.state.value ?? ''}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="75.00"
-              />
-            </FormField>
-          )}
-        </form.Field>
-
-        {/* Stock quantity - Required */}
-        <form.Field name="stock">
-          {(field: any) => (
-            <FormField
-              label="Stock quantity"
-              htmlFor={field.name}
-              icon={<Warehouse size={16} />}
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                type="number"
-                min="0"
-                step="1"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="0"
-              />
-            </FormField>
-          )}
-        </form.Field>
-
-        {/* Low stock threshold - Required */}
-        <form.Field name="lowStockThreshold">
-          {(field: any) => (
-            <FormField
-              label="Low stock threshold"
-              htmlFor={field.name}
-              icon={<Package size={16} />}
-              description="Show a warning when stock reaches this quantity."
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                type="number"
-                min="0"
-                step="1"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="5"
-              />
-            </FormField>
-          )}
-        </form.Field>
-
-        {/* Barcode - Optional */}
-        <form.Field name="barcode">
-          {(field: any) => (
-            <FormField
-              label="Barcode"
-              htmlFor={field.name}
-              icon={<Barcode size={16} />}
-              description="Optional product barcode."
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="7312345678901"
-              />
-            </FormField>
-          )}
-        </form.Field>
-
-        {/* Product weight - Optional */}
-        <form.Field name="weightGrams">
-          {(field: any) => (
-            <FormField
-              label="Weight (grams)"
-              htmlFor={field.name}
-              icon={<Scale size={16} />}
-              description="Product weight in grams. Optional."
-              error={field.state.meta.errors[0]?.message}
-            >
-              <Input
-                id={field.name}
-                type="number"
-                min="1"
-                step="1"
-                value={field.state.value ?? ''}
-                onChange={(e) => field.handleChange(e.target.value)}
-                onBlur={field.handleBlur}
-                placeholder="250"
-              />
-            </FormField>
-          )}
-        </form.Field>
-      </div>
+      {!isPending && categories.length === 0 && (
+        <p className="text-muted-foreground text-sm">
+          No categories available. Create a category before adding a product.
+        </p>
+      )}
     </section>
   );
 }
 
-export default ProductPricingInventory;
+export default ProductCategory;

@@ -1,26 +1,28 @@
 import { useState } from 'react';
-import { Save } from 'lucide-react';
 
 import { useForm } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
+
 import { toast } from 'sonner';
 
 import { createProductFn } from '@/server/products/product.functions';
 import { getCategoriesFn } from '@/server/categories/category.functions';
 
 import { productSchema } from '@/validations/products/product-schema';
+
 import type { Category } from '@/types/categories';
 
 import { createSlug } from '@/utils/createSlug';
 
 import FormTitle from '#/components/ui/Form-Title';
+import Button from '@/components/ui/Button';
+
 import ProductInformation from '@/components/admin/products/form/ProductInformation';
 import ProductPricingInventory from '@/components/admin/products/form/ProductPricingInventory';
 import ProductCoffeeDetails from '@/components/admin/products/form/ProductCoffeeDetails';
 import ProductImageUpload from '@/components/admin/products/form/ProductImageUpload';
 import ProductSeo from '@/components/admin/products/form/ProductSeo';
 import ProductCategory from '@/components/admin/products/form/ProductCategory';
-import Button from '#/components/ui/Button';
 
 type Props = {
   mode: 'create' | 'edit';
@@ -31,6 +33,7 @@ function ProductForm({ mode }: Props) {
 
   const isEditMode = mode === 'edit';
 
+  // Fetch categories.
   const categoriesQuery = useQuery<Category[]>({
     queryKey: ['admin', 'categories'],
     queryFn: () => getCategoriesFn(),
@@ -38,6 +41,7 @@ function ProductForm({ mode }: Props) {
 
   const categories = categoriesQuery.data ?? [];
 
+  // Product form.
   const form = useForm({
     defaultValues: {
       name: '',
@@ -68,12 +72,15 @@ function ProductForm({ mode }: Props) {
       isFeatured: false,
     },
 
+    // Zod validation integrated with TanStack Form.
+    validators: {
+      onSubmit: productSchema,
+    },
+
     onSubmit: async ({ value }) => {
       try {
-        const validatedData = productSchema.parse(value);
-
         await createProductFn({
-          data: validatedData,
+          data: value,
         });
 
         toast.success('Product created successfully!', {
@@ -90,6 +97,7 @@ function ProductForm({ mode }: Props) {
     },
   });
 
+  // Automatically generate slug from product name.
   const handleNameChange = (name: string) => {
     form.setFieldValue('name', name);
 
@@ -98,11 +106,13 @@ function ProductForm({ mode }: Props) {
     }
   };
 
+  // Allow manual slug editing.
   const handleSlugChange = (slug: string) => {
     form.setFieldValue('slug', slug);
     setIsSlugManuallyEdited(slug.length > 0);
   };
 
+  // Shared section styling.
   const sectionClass = 'min-w-0 rounded-xl border border-border bg-surface p-4 sm:p-5';
 
   return (
@@ -144,7 +154,7 @@ function ProductForm({ mode }: Props) {
 
             {categoriesQuery.isError && (
               <div className="mt-3 flex items-center justify-between gap-3">
-                <p className="text-destructive text-sm">Failed to load categories.</p>
+                <p className="text-error text-sm">Failed to load categories.</p>
 
                 <button
                   type="button"
@@ -175,7 +185,7 @@ function ProductForm({ mode }: Props) {
         </div>
       </div>
 
-      {/* Save bar */}
+      {/* Sticky save bar */}
       <div className="border-border bg-surface/95 sticky bottom-0 z-20 mt-5 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md sm:px-5">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
           <p className="text-muted-foreground hidden text-sm sm:block">
@@ -185,15 +195,13 @@ function ProductForm({ mode }: Props) {
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (
               <Button
-                text={isSubmitting ? 'Saving...' : mode === 'create' ? 'Create product' : 'Update product'}
+                text={isSubmitting ? 'Saving...' : isEditMode ? 'Update product' : 'Create product'}
                 type="submit"
                 size="m"
                 variant="primary"
                 disabled={isSubmitting}
-                className="w-full gap-2 sm:w-auto"
-              >
-                {/* Din Button-komponent använder text-prop och renderar inte children */}
-              </Button>
+                className="w-full sm:ml-auto sm:w-auto"
+              />
             )}
           </form.Subscribe>
         </div>

@@ -7,9 +7,6 @@ import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 
-// Zod validation schema
-import { productSchema } from '@/validations/products/product-schema';
-
 type Props = {
   form: any;
 };
@@ -27,67 +24,54 @@ function ProductCoffeeDetails({ form }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {/* Origin country */}
-        <form.Field
-          name="originCountry"
-          validators={{
-            onBlur: productSchema.shape.originCountry,
-          }}
-        >
+        {/* Origin country - Optional */}
+        <form.Field name="originCountry">
           {(field: any) => (
             <FormField
               label="Origin country"
               htmlFor={field.name}
               icon={<Globe size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="Ethiopia"
               />
             </FormField>
           )}
         </form.Field>
 
-        {/* Origin region */}
-        <form.Field
-          name="originRegion"
-          validators={{
-            onBlur: productSchema.shape.originRegion,
-          }}
-        >
+        {/* Origin region - Optional */}
+        <form.Field name="originRegion">
           {(field: any) => (
             <FormField
               label="Origin region"
               htmlFor={field.name}
               icon={<MapPin size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="Yirgacheffe"
               />
             </FormField>
           )}
         </form.Field>
 
-        {/* Bean type */}
-        <form.Field
-          name="beanType"
-          validators={{
-            onBlur: productSchema.shape.beanType,
-          }}
-        >
+        {/* Bean type - Optional */}
+        <form.Field name="beanType">
           {(field: any) => (
             <FormField
               label="Bean type"
               htmlFor={field.name}
               icon={<Coffee size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Select
                 id={field.name}
@@ -107,19 +91,14 @@ function ProductCoffeeDetails({ form }: Props) {
           )}
         </form.Field>
 
-        {/* Roast level */}
-        <form.Field
-          name="roastLevel"
-          validators={{
-            onBlur: productSchema.shape.roastLevel,
-          }}
-        >
+        {/* Roast level - Optional */}
+        <form.Field name="roastLevel">
           {(field: any) => (
             <FormField
               label="Roast level"
               htmlFor={field.name}
               icon={<Coffee size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Select
                 id={field.name}
@@ -139,19 +118,14 @@ function ProductCoffeeDetails({ form }: Props) {
           )}
         </form.Field>
 
-        {/* Process method */}
-        <form.Field
-          name="processMethod"
-          validators={{
-            onBlur: productSchema.shape.processMethod,
-          }}
-        >
+        {/* Process method - Optional */}
+        <form.Field name="processMethod">
           {(field: any) => (
             <FormField
               label="Process method"
               htmlFor={field.name}
               icon={<Sparkles size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Select
                 id={field.name}
@@ -172,19 +146,14 @@ function ProductCoffeeDetails({ form }: Props) {
           )}
         </form.Field>
 
-        {/* Acidity */}
-        <form.Field
-          name="acidity"
-          validators={{
-            onBlur: productSchema.shape.acidity,
-          }}
-        >
+        {/* Acidity - Optional, but must be 1-5 if entered */}
+        <form.Field name="acidity">
           {(field: any) => (
             <FormField
               label="Acidity"
               htmlFor={field.name}
-              description="Rate from 1 (low) to 5 (high)."
-              error={field.state.meta.errors.join(', ')}
+              description="Rate from 1 (low) to 5 (high). Optional."
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
@@ -192,27 +161,23 @@ function ProductCoffeeDetails({ form }: Props) {
                 min="1"
                 max="5"
                 step="1"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="3"
               />
             </FormField>
           )}
         </form.Field>
 
-        {/* Body */}
-        <form.Field
-          name="body"
-          validators={{
-            onBlur: productSchema.shape.body,
-          }}
-        >
+        {/* Body - Optional, but must be 1-5 if entered */}
+        <form.Field name="body">
           {(field: any) => (
             <FormField
               label="Body"
               htmlFor={field.name}
-              description="Rate from 1 (light) to 5 (full)."
-              error={field.state.meta.errors.join(', ')}
+              description="Rate from 1 (light) to 5 (full). Optional."
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
@@ -220,8 +185,9 @@ function ProductCoffeeDetails({ form }: Props) {
                 min="1"
                 max="5"
                 step="1"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="3"
               />
             </FormField>
@@ -229,19 +195,14 @@ function ProductCoffeeDetails({ form }: Props) {
         </form.Field>
       </div>
 
-      {/* Tasting notes */}
-      <form.Field
-        name="tastingNotes"
-        validators={{
-          onBlur: productSchema.shape.tastingNotes,
-        }}
-      >
+      {/* Tasting notes - Optional */}
+      <form.Field name="tastingNotes">
         {(field: any) => (
           <FormField
             label="Tasting notes"
             htmlFor="tastingNotes"
-            description="Enter flavor notes separated by commas."
-            error={field.state.meta.errors.join(', ')}
+            description="Enter flavor notes separated by commas. Optional."
+            error={field.state.meta.errors[0]?.message}
           >
             <Input
               id="tastingNotes"
@@ -258,25 +219,21 @@ function ProductCoffeeDetails({ form }: Props) {
                     .filter(Boolean),
                 );
               }}
+              onBlur={field.handleBlur}
               placeholder="Chocolate, Citrus, Floral"
             />
           </FormField>
         )}
       </form.Field>
 
-      {/* Recommended brewing methods */}
-      <form.Field
-        name="recommendedMethods"
-        validators={{
-          onBlur: productSchema.shape.recommendedMethods,
-        }}
-      >
+      {/* Recommended brewing methods - Optional */}
+      <form.Field name="recommendedMethods">
         {(field: any) => (
           <FormField
             label="Recommended brewing methods"
             htmlFor="recommendedMethods"
-            description="Enter methods separated by commas."
-            error={field.state.meta.errors.join(', ')}
+            description="Enter methods separated by commas. Optional."
+            error={field.state.meta.errors[0]?.message}
           >
             <Input
               id="recommendedMethods"
@@ -293,6 +250,7 @@ function ProductCoffeeDetails({ form }: Props) {
                     .filter(Boolean),
                 );
               }}
+              onBlur={field.handleBlur}
               placeholder="V60, Espresso, French Press"
             />
           </FormField>

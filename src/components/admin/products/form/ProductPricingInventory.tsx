@@ -4,9 +4,6 @@ import { Barcode, Coins, Package, Scale, Warehouse } from 'lucide-react';
 import FormField from '@/components/ui/Form-Field';
 import Input from '@/components/ui/Input';
 
-// Zod validation schema
-import { productSchema } from '@/validations/products/product-schema';
-
 type Props = {
   form: any;
 };
@@ -21,26 +18,22 @@ function ProductPricingInventory({ form }: Props) {
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Selling price */}
-        <form.Field
-          name="price"
-          validators={{
-            onBlur: productSchema.shape.price,
-          }}
-        >
+        <form.Field name="price">
           {(field: any) => (
             <FormField
               label="Selling price"
               htmlFor={field.name}
               icon={<Coins size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 type="number"
                 min="0"
                 step="0.01"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="149.00"
               />
             </FormField>
@@ -48,27 +41,23 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Cost price */}
-        <form.Field
-          name="costPrice"
-          validators={{
-            onBlur: productSchema.shape.costPrice,
-          }}
-        >
+        <form.Field name="costPrice">
           {(field: any) => (
             <FormField
               label="Cost price"
               htmlFor={field.name}
               icon={<Coins size={16} />}
               description="Your purchase cost per product."
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 type="number"
                 min="0"
                 step="0.01"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="75.00"
               />
             </FormField>
@@ -76,26 +65,22 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Stock quantity */}
-        <form.Field
-          name="stock"
-          validators={{
-            onBlur: productSchema.shape.stock,
-          }}
-        >
+        <form.Field name="stock">
           {(field: any) => (
             <FormField
               label="Stock quantity"
               htmlFor={field.name}
               icon={<Warehouse size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 type="number"
                 min="0"
                 step="1"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="0"
               />
             </FormField>
@@ -103,27 +88,23 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Low stock threshold */}
-        <form.Field
-          name="lowStockThreshold"
-          validators={{
-            onBlur: productSchema.shape.lowStockThreshold,
-          }}
-        >
+        <form.Field name="lowStockThreshold">
           {(field: any) => (
             <FormField
               label="Low stock threshold"
               htmlFor={field.name}
               icon={<Package size={16} />}
               description="Show a warning when stock reaches this quantity."
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 type="number"
                 min="0"
                 step="1"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="5"
               />
             </FormField>
@@ -131,23 +112,19 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Barcode */}
-        <form.Field
-          name="barcode"
-          validators={{
-            onBlur: productSchema.shape.barcode,
-          }}
-        >
+        <form.Field name="barcode">
           {(field: any) => (
             <FormField
               label="Barcode"
               htmlFor={field.name}
               icon={<Barcode size={16} />}
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="7312345678901"
               />
             </FormField>
@@ -155,27 +132,23 @@ function ProductPricingInventory({ form }: Props) {
         </form.Field>
 
         {/* Product weight */}
-        <form.Field
-          name="weightGrams"
-          validators={{
-            onBlur: productSchema.shape.weightGrams,
-          }}
-        >
+        <form.Field name="weightGrams">
           {(field: any) => (
             <FormField
               label="Weight (grams)"
               htmlFor={field.name}
               icon={<Scale size={16} />}
               description="Product weight in grams."
-              error={field.state.meta.errors.join(', ')}
+              error={field.state.meta.errors[0]?.message}
             >
               <Input
                 id={field.name}
                 type="number"
                 min="1"
                 step="1"
-                value={field.state.value}
+                value={field.state.value ?? ''}
                 onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
                 placeholder="250"
               />
             </FormField>

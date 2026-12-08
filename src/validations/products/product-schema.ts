@@ -1,25 +1,5 @@
 import { z } from 'zod';
 
-// Converts form values into numbers and rejects empty values.
-const requiredNumber = (schema: z.ZodNumber) =>
-  z.preprocess((value) => {
-    if (value === '' || value === null || value === undefined) {
-      return Number.NaN;
-    }
-
-    return Number(value);
-  }, schema);
-
-// Converts empty form values into null.
-const nullableNumber = (schema: z.ZodNumber) =>
-  z.preprocess((value) => {
-    if (value === '' || value === null || value === undefined) {
-      return null;
-    }
-
-    return Number(value);
-  }, schema.nullable());
-
 /*
 .name trims unwanted whitespace and ensures the product name contains between 2 and 100 characters.
 .slug trims whitespace, limits the length and ensures the slug contains only lowercase letters, numbers and hyphens.
@@ -50,31 +30,60 @@ const nullableNumber = (schema: z.ZodNumber) =>
 */
 
 // Product validation schema.
+
+// Converts form values into numbers and rejects empty values.
+const requiredNumber = (schema: z.ZodNumber) =>
+  z.preprocess((value) => {
+    if (value === '' || value === null || value === undefined) {
+      return Number.NaN;
+    }
+
+    return Number(value);
+  }, schema);
+
+// Converts empty form values into null.
+const nullableNumber = (schema: z.ZodNumber) =>
+  z.preprocess((value) => {
+    if (value === '' || value === null || value === undefined) {
+      return null;
+    }
+
+    return Number(value);
+  }, schema.nullable());
+
+// Product validation schema.
 export const productSchema = z.object({
   // Basic information.
-  name: z.string().trim().min(2).max(100),
+  name: z
+    .string()
+    .trim()
+    .min(2, 'Product name must contain at least 2 characters.')
+    .max(100, 'Product name cannot exceed 100 characters.'),
 
   slug: z
     .string()
     .trim()
-    .min(2)
-    .max(120)
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    .min(2, 'Slug must contain at least 2 characters.')
+    .max(120, 'Slug cannot exceed 120 characters.')
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug can only contain lowercase letters, numbers and hyphens.'),
 
-  description: z.string().trim().max(2000),
+  description: z.string().trim().max(2000, 'Description cannot exceed 2000 characters.'),
 
-  sku: z.string().trim().min(2).max(50),
+  sku: z.string().trim().min(2, 'SKU must contain at least 2 characters.').max(50, 'SKU cannot exceed 50 characters.'),
 
-  imageUrl: z.string().trim(),
+  imageUrl: z
+    .string()
+    .trim()
+    .refine((value) => value === '' || z.url().safeParse(value).success, 'Please enter a valid image URL.'),
 
-  brand: z.string().trim().max(100),
+  brand: z.string().trim().max(100, 'Brand cannot exceed 100 characters.'),
 
   // Price and inventory.
-  price: requiredNumber(z.number().positive()),
+  price: requiredNumber(z.number().positive('Price must be greater than 0.')),
 
-  stock: requiredNumber(z.number().int().min(0)),
+  stock: requiredNumber(z.number().int('Stock must be a whole number.').min(0, 'Stock cannot be negative.')),
 
-  weightGrams: nullableNumber(z.number().int().positive()),
+  weightGrams: nullableNumber(z.number().int().positive('Weight must be a positive whole number.')),
 
   // Coffee information.
   originCountry: z.string().trim(),
@@ -89,25 +98,29 @@ export const productSchema = z.object({
 
   tastingNotes: z.array(z.string().trim().min(1)),
 
-  acidity: nullableNumber(z.number().int().min(1).max(5)),
+  acidity: nullableNumber(
+    z.number().int().min(1, 'Acidity must be between 1 and 5.').max(5, 'Acidity must be between 1 and 5.'),
+  ),
 
-  body: nullableNumber(z.number().int().min(1).max(5)),
+  body: nullableNumber(
+    z.number().int().min(1, 'Body must be between 1 and 5.').max(5, 'Body must be between 1 and 5.'),
+  ),
 
   recommendedMethods: z.array(z.string().trim().min(1)),
 
   // Admin and SEO.
-  costPrice: nullableNumber(z.number().min(0)),
+  costPrice: nullableNumber(z.number().min(0, 'Cost price cannot be negative.')),
 
   barcode: z.string().trim(),
 
-  lowStockThreshold: requiredNumber(z.number().int().min(0)),
+  lowStockThreshold: requiredNumber(z.number().int().min(0, 'Low stock threshold cannot be negative.')),
 
-  metaTitle: z.string().trim().max(70),
+  metaTitle: z.string().trim().max(70, 'Meta title cannot exceed 70 characters.'),
 
-  metaDescription: z.string().trim().max(160),
+  metaDescription: z.string().trim().max(160, 'Meta description cannot exceed 160 characters.'),
 
   // Relations and status.
-  categoryId: requiredNumber(z.number().int().positive()),
+  categoryId: requiredNumber(z.number().int().positive('Please select a category.')),
 
   isActive: z.boolean(),
 

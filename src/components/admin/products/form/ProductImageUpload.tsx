@@ -16,7 +16,6 @@ function ProductImageUpload({ form }: Props) {
   // Upload product image to Vercel Blob.
   const handleImageUpload = async (file: File) => {
     try {
-      // Validate file type and size.
       const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
       if (!allowedTypes.includes(file.type)) {
@@ -35,13 +34,11 @@ function ProductImageUpload({ form }: Props) {
 
       setIsUploading(true);
 
-      // Upload image to Vercel Blob.
       const blob = await upload(`products/${file.name}`, file, {
         access: 'public',
         handleUploadUrl: '/api/blob',
       });
 
-      // Update the product form with the uploaded image URL.
       form.setFieldValue('imageUrl', blob.url);
       setSelectedFileName(file.name);
 
@@ -57,6 +54,8 @@ function ProductImageUpload({ form }: Props) {
 
   // Remove selected product image.
   const handleRemoveImage = () => {
+    if (isUploading) return;
+
     form.setFieldValue('imageUrl', '');
     setSelectedFileName('');
   };
@@ -70,7 +69,12 @@ function ProductImageUpload({ form }: Props) {
 
       <form.Field name="imageUrl">
         {(field: any) => (
-          <FormField label="Product image" htmlFor="productImage" icon={<ImagePlus size={16} />}>
+          <FormField
+            label="Product image"
+            htmlFor="productImage"
+            icon={<ImagePlus size={16} />}
+            error={field.state.meta.errors[0]?.message}
+          >
             <div className="space-y-4">
               {/* Image preview */}
               {field.state.value && (
@@ -85,7 +89,8 @@ function ProductImageUpload({ form }: Props) {
                   <button
                     type="button"
                     onClick={handleRemoveImage}
-                    className="bg-destructive text-destructive-foreground absolute -top-2 -right-2 rounded-full p-2"
+                    disabled={isUploading}
+                    className="bg-destructive text-destructive-foreground absolute -top-2 -right-2 rounded-full p-2 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Remove product image"
                   >
                     <Trash2 size={16} />
@@ -99,7 +104,9 @@ function ProductImageUpload({ form }: Props) {
                 className="border-input hover:bg-muted flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-6 transition-colors"
               >
                 <Upload size={18} />
+
                 <span>{isUploading ? 'Uploading image...' : 'Choose product image'}</span>
+
                 <input
                   id="productImage"
                   type="file"

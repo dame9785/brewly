@@ -1,4 +1,5 @@
 import { getActiveProducts, getActiveProductBySlug } from '@/server/products/product.repository';
+import { handlePrismaError } from '../errors/handlePrismaError';
 
 // ==========================================
 // PUBLIC – PRODUCT CATALOG
@@ -6,10 +7,18 @@ import { getActiveProducts, getActiveProductBySlug } from '@/server/products/pro
 
 // Get all active products for the webshop.
 export async function getActiveProductsService() {
-  return await getActiveProducts();
+  try {
+    return await getActiveProducts();
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }
 
 // Get one active product by slug.
 export async function getActiveProductBySlugService(slug: string) {
-  return await getActiveProductBySlug(slug);
+  try {
+    return await getActiveProductBySlug(slug);
+  } catch (error) {
+    handlePrismaError(error);
+  }
 }

@@ -2,6 +2,8 @@
 // PUBLIC – PRODUCT TYPES
 // ==========================================
 
+import type { Prisma } from '#/generated/prisma/client';
+
 // Product category information.
 export type ProductCategory = {
   name: string;
@@ -52,6 +54,11 @@ export type CreateProductInput = {
   categoryId: number;
   isActive: boolean;
   isFeatured: boolean;
+};
+
+export type CreatedProduct = Omit<Prisma.ProductGetPayload<object>, 'price' | 'costPrice'> & {
+  price: string;
+  costPrice: string | null;
 };
 
 // Product catalog response.

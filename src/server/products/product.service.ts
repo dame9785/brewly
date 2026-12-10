@@ -1,7 +1,7 @@
 import { getActiveProducts, getActiveProductBySlug, createProduct } from '@/server/products/product.repository';
 import { handlePrismaError } from '../errors/handlePrismaError';
 
-import type { CreateProductInput } from '@/types/products';
+import type { CreatedProduct, CreateProductInput, ProductCatalog, ProductDetails } from '@/types/products';
 import { Prisma } from '#/generated/prisma/client';
 
 // ==========================================
@@ -9,7 +9,7 @@ import { Prisma } from '#/generated/prisma/client';
 // ==========================================
 
 // Get all active products for the webshop.
-export async function getActiveProductsService() {
+export async function getActiveProductsService(): Promise<ProductCatalog> {
   try {
     return await getActiveProducts();
   } catch (error) {
@@ -18,7 +18,7 @@ export async function getActiveProductsService() {
 }
 
 // Get one active product by slug.
-export async function getActiveProductBySlugService(slug: string) {
+export async function getActiveProductBySlugService(slug: string): Promise<ProductDetails> {
   try {
     return await getActiveProductBySlug(slug);
   } catch (error) {
@@ -27,7 +27,7 @@ export async function getActiveProductBySlugService(slug: string) {
 }
 
 // Create a new product.
-export async function createProductService(data: CreateProductInput) {
+export async function createProductService(data: CreateProductInput): Promise<CreatedProduct> {
   try {
     return await createProduct(data);
   } catch (error) {

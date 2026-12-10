@@ -28,15 +28,15 @@ export type Product = {
 export type CreateProductInput = {
   name: string;
   slug: string;
-  description: string;
+  description: string | null;
   sku: string;
   price: number;
   stock: number;
-  imageUrl: string;
-  brand: string;
+  imageUrl: string | null;
+  brand: string | null;
   weightGrams: number | null;
-  originCountry: string;
-  originRegion: string;
+  originCountry: string | null;
+  originRegion: string | null;
   beanType: 'ARABICA' | 'ROBUSTA' | 'BLEND' | 'OTHER' | null;
   roastLevel: 'LIGHT' | 'MEDIUM' | 'MEDIUM_DARK' | 'DARK' | null;
   processMethod: 'WASHED' | 'NATURAL' | 'HONEY' | 'ANAEROBIC' | 'OTHER' | null;
@@ -45,10 +45,10 @@ export type CreateProductInput = {
   body: number | null;
   recommendedMethods: string[];
   costPrice: number | null;
-  barcode: string;
+  barcode: string | null;
   lowStockThreshold: number;
-  metaTitle: string;
-  metaDescription: string;
+  metaTitle: string | null;
+  metaDescription: string | null;
   categoryId: number;
   isActive: boolean;
   isFeatured: boolean;

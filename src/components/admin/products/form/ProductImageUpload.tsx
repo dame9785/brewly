@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { upload } from '@vercel/blob/client';
-import { ImagePlus, Trash2, Upload } from 'lucide-react';
+import { ImagePlus } from 'lucide-react';
 import { toast } from 'sonner';
 
 import FormField from '@/components/ui/Form-Field';

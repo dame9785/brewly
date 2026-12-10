@@ -8,32 +8,31 @@ const UNIQUE_FIELD_MESSAGES: Record<string, string> = {
   barcode: 'This barcode already exists. Please enter a different barcode.',
 };
 
-function getUniqueField(target: unknown): string | undefined {
-  if (!target) return undefined;
+function getUniqueField(error: Prisma.PrismaClientKnownRequestError): string | undefined {
+  const searchableError = JSON.stringify({
+    target: error.meta?.target,
+    meta: error.meta,
+    message: error.message,
+  }).toLowerCase();
 
-  const targets = Array.isArray(target) ? target : [target];
-
-  const normalizedTargets = targets
-    .filter((value): value is string => typeof value === 'string')
-    .map((value) => value.toLowerCase().split(/[^a-z0-9]+/));
-
-  return Object.keys(UNIQUE_FIELD_MESSAGES).find((field) => normalizedTargets.some((parts) => parts.includes(field)));
+  return Object.keys(UNIQUE_FIELD_MESSAGES).find((field) => {
+    const pattern = new RegExp(`(^|[^a-z0-9])${field}([^a-z0-9]|$)`);
+    return pattern.test(searchableError);
+  });
 }
 
 export function handlePrismaError(error: unknown): never {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     switch (error.code) {
       case 'P2002': {
-        console.error('[PRISMA P2002 DEBUG]', {
-          code: error.code,
+        console.error('[PRISMA UNIQUE CONSTRAINT]', {
           meta: error.meta,
-          target: error.meta?.target,
           message: error.message,
         });
 
-        const field = getUniqueField(error.meta?.target);
+        const field = getUniqueField(error);
 
-        console.log('[DETECTED UNIQUE FIELD]', field);
+        console.error('[DETECTED UNIQUE FIELD]', field);
 
         if (field) {
           throw new AppError({
@@ -47,7 +46,7 @@ export function handlePrismaError(error: unknown): never {
         throw new AppError({
           statusCode: 409,
           code: 'CONFLICT',
-          message: 'A record with this information already exists.',
+          message: 'A unique field already exists, but the field could not be identified.',
         });
       }
 

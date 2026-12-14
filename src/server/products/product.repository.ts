@@ -79,3 +79,29 @@ export async function createProduct(data: CreateProductInput) {
     costPrice: product.costPrice?.toString() ?? null,
   };
 }
+
+// Get all products, including their category (ADMIN ONLY).
+export async function getAllProducts() {
+  const products = await prisma.product.findMany({
+    where: {
+      isActive: true,
+    },
+    include: {
+      category: {
+        select: {
+          name: true,
+          slug: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: 'desc',
+    },
+  });
+
+  return products.map((product) => ({
+    ...product,
+    price: product.price.toString(),
+    costPrice: product.costPrice?.toString() ?? null,
+  }));
+}

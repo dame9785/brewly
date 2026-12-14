@@ -1,4 +1,9 @@
-import { getActiveProducts, getActiveProductBySlug, createProduct } from '@/server/products/product.repository';
+import {
+  getActiveProducts,
+  getActiveProductBySlug,
+  createProduct,
+  getAllProducts,
+} from '@/server/products/product.repository';
 import { handlePrismaError } from '../errors/handlePrismaError';
 
 import type { CreatedProduct, CreateProductInput, ProductCatalog, ProductDetails } from '@/types/products';
@@ -42,6 +47,14 @@ export async function createProductService(data: CreateProductInput): Promise<Cr
       console.error('[PRODUCT CREATE UNKNOWN ERROR]', error);
     }
 
+    handlePrismaError(error);
+  }
+}
+
+export async function getAllProductsService(): Promise<ProductCatalog> {
+  try {
+    return await getAllProducts();
+  } catch (error) {
     handlePrismaError(error);
   }
 }

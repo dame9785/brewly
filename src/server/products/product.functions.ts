@@ -4,6 +4,7 @@ import {
   createProductService,
   getActiveProductBySlugService,
   getActiveProductsService,
+  getAllProductsService,
 } from '@/server/products/product.service';
 
 import { productSchema } from '@/validations/products/product-schema';
@@ -42,4 +43,11 @@ export const createProductFn = createServerFn({ method: 'POST' })
     await requireAdmin();
 
     return await createProductService(data);
+  });
+
+export const getAllProductsFn = createServerFn({ method: 'GET' })
+  .middleware([errorHandlingMiddleware])
+  .handler(async () => {
+    await requireAdmin();
+    return await getAllProductsService();
   });

@@ -119,7 +119,7 @@ function ProductImageUpload({ form }: Props) {
                   }}
                 />
 
-                <label htmlFor="productImage" className="w-fit">
+                <label htmlFor="productImage" className="w-fit cursor-pointer">
                   <Button
                     text={isUploading ? 'Uploading image...' : 'Choose product image'}
                     type="button"

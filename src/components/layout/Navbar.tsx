@@ -94,12 +94,20 @@ function Navbar() {
                     <span className="text-background/80 text-sm font-medium">Welcome, {session.user.name}</span>
 
                     {session.user.role === 'ADMIN' && (
-                      <Link
-                        to="/admin/categories"
-                        className="text-sm font-medium transition-colors hover:text-[#b87545]"
-                      >
-                        Categories
-                      </Link>
+                      <>
+                        <Link
+                          to="/admin/categories"
+                          className="text-sm font-medium transition-colors hover:text-[#b87545]"
+                        >
+                          Categories
+                        </Link>
+                        <Link
+                          to="/admin/products"
+                          className="text-sm font-medium transition-colors hover:text-[#b87545]"
+                        >
+                          Products
+                        </Link>
+                      </>
                     )}
 
                     <Button text="Logout" type="button" variant="secondary" size="s" onClick={handleLogout} />
@@ -158,13 +166,23 @@ function Navbar() {
                       </div>
 
                       {session.user.role === 'ADMIN' && (
-                        <Link
-                          to="/admin/categories"
-                          onClick={() => setMenuOpen(false)}
-                          className="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-[#b87545]"
-                        >
-                          Categories
-                        </Link>
+                        <>
+                          <Link
+                            to="/admin/categories"
+                            onClick={() => setMenuOpen(false)}
+                            className="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-[#b87545]"
+                          >
+                            Categories
+                          </Link>
+
+                          <Link
+                            to="/admin/products"
+                            onClick={() => setMenuOpen(false)}
+                            className="rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-[#b87545]"
+                          >
+                            Products
+                          </Link>
+                        </>
                       )}
 
                       <button

@@ -1,21 +1,15 @@
 import PageHeader from '#/components/layout/PageHeader';
 import Button from '#/components/ui/Button';
-import { getAllProductsFn } from '#/server/products/product.functions';
+import ProductTable from '#/components/admin/products/ProductTable';
+
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/admin/products/')({
-  loader: async () => {
-    return await getAllProductsFn();
-  },
   component: ProductPage,
 });
 
 function ProductPage() {
   const navigate = useNavigate();
-
-  const products = Route.useLoaderData();
-
-  console.log('Products', products);
 
   return (
     <main className="container mx-auto px-4 py-8">
@@ -33,7 +27,7 @@ function ProductPage() {
         }
       />
 
-      {/* Products table */}
+      <ProductTable />
     </main>
   );
 }
